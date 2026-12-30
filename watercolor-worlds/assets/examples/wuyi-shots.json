@@ -1,0 +1,186 @@
+{
+  "shots": [
+    {
+      "seconds": 3.8,
+      "title": "丹崖浮筏    ·    武夷山",
+      "from": {
+        "yaw": -13,
+        "zoom": 0.89
+      },
+      "to": {
+        "yaw": 3,
+        "zoom": 1.01
+      }
+    },
+    {
+      "seconds": 2.7,
+      "title": "水彩试稿",
+      "text": "先留一片安静的水，把深色压在左岸。",
+      "type": "plate",
+      "marks": false
+    },
+    {
+      "seconds": 2.8,
+      "title": "取舍    /    五个落点",
+      "text": "省去远山，留下崖肩、横松、竹影、筏和鱼。",
+      "type": "plate"
+    },
+    {
+      "seconds": 2.7,
+      "title": "描摹    /    转到俯视",
+      "text": "让溪流从东北折入前景，画出两岸的宽窄。",
+      "type": "plan"
+    },
+    {
+      "seconds": 2.5,
+      "title": "一    /    地形",
+      "text": "每个点先求到河道的距离，再分出滩坡和河床。",
+      "layer": "land",
+      "from": {
+        "pitch": 49,
+        "yaw": 0,
+        "zoom": 0.97
+      },
+      "to": {
+        "pitch": 11,
+        "yaw": 0,
+        "zoom": 1
+      }
+    },
+    {
+      "seconds": 2.8,
+      "title": "二    /    岩体",
+      "text": "叠起不等大的截面，给三块岩体同一个层理倾角。",
+      "layer": "stone",
+      "from": {
+        "pitch": 11,
+        "yaw": 0,
+        "zoom": 1
+      },
+      "to": {
+        "pitch": -9,
+        "yaw": 8,
+        "zoom": 1.1
+      }
+    },
+    {
+      "seconds": 3.8,
+      "title": "剖面    /    山与水",
+      "text": "沿三角面切开。底部棕色厚度用来示意土层。",
+      "layer": "river",
+      "from": {
+        "pitch": -9,
+        "yaw": 8,
+        "zoom": 1.1,
+        "slice": 1.51
+      },
+      "to": {
+        "pitch": -12,
+        "yaw": 3,
+        "zoom": 1.08,
+        "slice": -0.99
+      }
+    },
+    {
+      "seconds": 2.6,
+      "title": "三    /    朱砂斜层",
+      "text": "先定一枚笔尖，再把疏密和方向排进贴图。",
+      "type": "ink",
+      "ink": 2
+    },
+    {
+      "seconds": 3.4,
+      "title": "四    /    叠色",
+      "text": "地、石、叶、波纹，各有一层。笔痕随岩面转动。",
+      "from": {
+        "yaw": -21,
+        "pitch": -7,
+        "zoom": 1.36,
+        "pigments": [0, 0, 0, 0]
+      },
+      "to": {
+        "yaw": 17,
+        "pitch": -7,
+        "zoom": 1.36,
+        "pigments": [1, 1, 1, 1]
+      }
+    },
+    {
+      "seconds": 2.8,
+      "title": "五    /    松枝",
+      "text": "分出主干、侧枝和短梢，转弯处连续收细。",
+      "layer": "branch",
+      "view": "tree",
+      "from": {
+        "zoom": 0.63,
+        "yaw": -13
+      },
+      "to": {
+        "zoom": 0.73,
+        "yaw": -4
+      }
+    },
+    {
+      "seconds": 3.3,
+      "title": "树冠    /    虚实",
+      "text": "近处让针叶接住光，背后的叶群合成一团淡色。",
+      "view": "tree",
+      "from": {
+        "zoom": 0.73,
+        "yaw": -4
+      },
+      "to": {
+        "zoom": 0.87,
+        "yaw": 18
+      }
+    },
+    {
+      "seconds": 3.6,
+      "title": "六    /    溪鱼",
+      "text": "水面之下，鱼会避开水底的石头。",
+      "view": "life",
+      "from": {
+        "zoom": 0.869,
+        "yaw": 4
+      },
+      "to": {
+        "zoom": 1.33,
+        "yaw": -14
+      }
+    },
+    {
+      "seconds": 3.6,
+      "title": "七    /    逆光",
+      "text": "让浪脊、碎波、反射和细小的亮点分开变化。",
+      "view": "wide",
+      "from": {
+        "center": [0.604, 0.01, 0.177],
+        "yaw": -22,
+        "pitch": -8,
+        "zoom": 2.7,
+        "light": 0.21
+      },
+      "to": {
+        "center": [0.833, 0.013, 0.13],
+        "yaw": 1,
+        "pitch": -3,
+        "zoom": 2.3,
+        "light": 0.73
+      }
+    },
+    {
+      "seconds": 4.3,
+      "title": "丹崖浮筏    ·    入暮",
+      "from": {
+        "yaw": 14,
+        "light": 0.73,
+        "zoom": 1.03
+      },
+      "to": {
+        "yaw": -3,
+        "light": 1,
+        "zoom": 0.91
+      }
+    }
+  ]
+}

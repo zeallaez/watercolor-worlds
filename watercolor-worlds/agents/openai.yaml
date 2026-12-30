@@ -1,0 +1,4 @@
+interface:
+  display_name: "山河入纸 · 水彩三维工坊"
+  short_description: "从实景观察和水彩试稿，做到可交互的三维小景、镜头和原理讲解"
+  default_prompt: "用 $watercolor-worlds 研究一处地方，先画构图，再做成能旋转、换光、观察微小生灵的水彩三维小景。"

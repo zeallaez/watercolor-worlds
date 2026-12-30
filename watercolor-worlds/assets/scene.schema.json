@@ -1,0 +1,886 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watercolor Worlds · scene v1",
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{6}$",
+      "minLength": 6,
+      "maxLength": 6
+    },
+    "at": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -3.13,
+          "maximum": 3.13
+        },
+        {
+          "type": "number",
+          "minimum": -2.35,
+          "maximum": 2.35
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "light": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
+        {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 4
+        },
+        {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "rock": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "round",
+            "slab",
+            "danxia",
+            "pillar"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/at"
+        },
+        "size": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0.07,
+              "maximum": 1.87
+            },
+            {
+              "type": "number",
+              "minimum": 0.067,
+              "maximum": 3.5
+            },
+            {
+              "type": "number",
+              "minimum": 0.06,
+              "maximum": 1.73
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": -45,
+          "maximum": 45
+        },
+        "lean": {
+          "type": "number",
+          "minimum": -0.85,
+          "maximum": 0.85
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.24
+        }
+      },
+      "required": [
+        "kind",
+        "at",
+        "size",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "tree": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "pine",
+            "spruce",
+            "bamboo",
+            "broadleaf",
+            "willow",
+            "maple"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/at"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.38,
+          "maximum": 3.92
+        },
+        "lean": {
+          "type": "number",
+          "minimum": -1.5,
+          "maximum": 1.5
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "required": [
+        "kind",
+        "at",
+        "height",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "life": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "minnow",
+            "bee",
+            "dragonfly",
+            "firefly",
+            "gull",
+            "swift",
+            "bat"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/at"
+        },
+        "range": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0.03,
+              "maximum": 2.66
+            },
+            {
+              "type": "number",
+              "minimum": 0.03,
+              "maximum": 2.14
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 1.31
+        },
+        "phase": {
+          "type": "number",
+          "minimum": -128,
+          "maximum": 128
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 3.92
+        }
+      },
+      "required": [
+        "kind",
+        "at",
+        "range",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "brush": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "water": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 36,
+          "maximum": 270
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.85
+        },
+        "turn": {
+          "type": "integer",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "pattern": "^https?://[^\\s/]+[^\\s]*$"
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      },
+      "required": [
+        "label",
+        "url",
+        "use"
+      ],
+      "additionalProperties": false
+    },
+    "prop": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "raft"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/at"
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 1.85
+        }
+      },
+      "required": [
+        "kind",
+        "at",
+        "angle",
+        "scale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 85
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483646
+    },
+    "story": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 700
+    },
+    "focus": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "study": {
+      "type": "object",
+      "properties": {
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 640
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 640
+        },
+        "avoid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 620
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 42
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 110,
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*\\.(png|jpg|jpeg|webp)$"
+        }
+      },
+      "required": [
+        "intent",
+        "decision",
+        "avoid",
+        "anchors"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "yaw": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 9,
+          "maximum": 87
+        },
+        "span": {
+          "type": "number",
+          "minimum": 2.9,
+          "maximum": 6
+        },
+        "target": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            },
+            {
+              "type": "number",
+              "minimum": -0.51,
+              "maximum": 4.4
+            },
+            {
+              "type": "number",
+              "minimum": -2.6,
+              "maximum": 2.6
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0.59,
+          "maximum": 4.77
+        }
+      },
+      "required": [
+        "yaw",
+        "pitch",
+        "span",
+        "target",
+        "zoom"
+      ],
+      "additionalProperties": false
+    },
+    "light": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "$ref": "#/$defs/light"
+        },
+        "dusk": {
+          "$ref": "#/$defs/light"
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "day",
+        "dusk",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "terrain": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 1.2
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.39
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 7
+        },
+        "surface": {
+          "type": "string",
+          "enum": [
+            "earth",
+            "sand",
+            "graniteFloor"
+          ]
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "hills": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 4
+              },
+              {
+                "type": "number",
+                "minimum": -4,
+                "maximum": 4
+              },
+              {
+                "type": "number",
+                "minimum": 0.07,
+                "maximum": 4
+              },
+              {
+                "type": "number",
+                "minimum": 0.07,
+                "maximum": 4
+              },
+              {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 2.5
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "minItems": 0,
+          "maxItems": 28
+        }
+      },
+      "required": [
+        "base",
+        "roughness",
+        "frequency",
+        "surface",
+        "colors",
+        "hills"
+      ],
+      "additionalProperties": false
+    },
+    "water": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -5,
+                "maximum": 5
+              },
+              {
+                "type": "number",
+                "minimum": -5,
+                "maximum": 5
+              },
+              {
+                "type": "number",
+                "minimum": 0.14,
+                "maximum": 3.9
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 2,
+          "maxItems": 28
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0.13,
+          "maximum": 1.22
+        },
+        "bank": {
+          "type": "number",
+          "minimum": 0.06,
+          "maximum": 1.36
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "chop": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "drift": {
+          "type": "number",
+          "minimum": -1.5,
+          "maximum": 1.5
+        }
+      },
+      "required": [
+        "path",
+        "depth",
+        "bank",
+        "colors",
+        "chop",
+        "drift"
+      ],
+      "additionalProperties": false
+    },
+    "rocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rock"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "trees": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tree"
+      },
+      "minItems": 0,
+      "maxItems": 26
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prop"
+      },
+      "minItems": 0,
+      "maxItems": 4
+    },
+    "plants": {
+      "type": "object",
+      "properties": {
+        "grass": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "bushes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "ferns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 90
+        },
+        "flowers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "gravel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 280
+        },
+        "greens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "blooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/color"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "grass",
+        "bushes",
+        "ferns",
+        "flowers",
+        "gravel",
+        "greens",
+        "blooms"
+      ],
+      "additionalProperties": false
+    },
+    "stones": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": -3,
+            "maximum": 3
+          },
+          {
+            "type": "number",
+            "minimum": -2.31,
+            "maximum": 2.31
+          },
+          {
+            "type": "number",
+            "minimum": 0.08,
+            "maximum": 0.37
+          },
+          {
+            "$ref": "#/$defs/color"
+          }
+        ],
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "minItems": 0,
+      "maxItems": 9
+    },
+    "life": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/life"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "brushes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/brush"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "imprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stone",
+        "axes",
+        "dabs"
+      ],
+      "properties": {
+        "stone": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "dabs": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 512
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 512
+              },
+              {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 640
+              },
+              {
+                "type": "number",
+                "minimum": -3.15,
+                "maximum": 3.15
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 1
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1100
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "region",
+    "seed",
+    "story",
+    "focus",
+    "sources",
+    "study",
+    "camera",
+    "light",
+    "terrain",
+    "water",
+    "rocks",
+    "trees",
+    "props",
+    "plants",
+    "stones",
+    "life",
+    "brushes"
+  ],
+  "additionalProperties": false
+}
