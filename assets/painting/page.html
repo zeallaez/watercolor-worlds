@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- watercolor-worlds:1 -->
+<!-- single-artwork -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f1e5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main>
+  <canvas id="scene" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放。方向键转向，加减键缩放，空格暂停，L 换光，Home 复位。"></canvas>
+  <header>
+    <div class="caption"><h1>@@TITLE@@</h1><p id="story" aria-live="polite"></p></div>
+    <div class="utility">
+      <button id="again" hidden>再游</button>
+      <button id="study" hidden>水彩稿</button>
+      <button id="pause" title="空格键" aria-pressed="false">暂停</button>
+      <button id="save">留影</button>
+    </div>
+  </header>
+  <footer>
+    <span id="hint"></span>
+    <nav aria-label="画面控制">
+      <button id="home" title="回到构图">全景</button>
+      <button id="turn" hidden>回看</button>
+      <button id="inside" hidden>探幽</button>
+      <button id="detail" hidden>近观</button>
+      <button id="life" hidden>生灵</button>
+      <button id="rocks" hidden>拾石</button>
+      <button id="light" title="L 键换光" aria-pressed="false">黄昏</button>
+    </nav>
+  </footer>
+  <p id="load" role="status">纸面正在显色</p>
+  <p id="error" role="alert" hidden></p>
+</main>
+<dialog id="plate"><button id="close">回到小景</button><img id="painting" alt="独立水彩稿"></dialog>
+<script id="spec" type="application/json">@@SCENE@@</script>
+@@GAME@@
+@@ENGINE@@
+</body>
+</html>

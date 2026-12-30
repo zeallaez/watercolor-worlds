@@ -6,7 +6,7 @@
 
 | 工作 | 入口 | 看结果时先关掉什么 |
 |---|---|---|
-| 把画稿归纳成落点 | `assets/viewer/study.js`、`scene.schema.json` | 暂时关掉细节标注，读主形与负空间 |
+| 从画稿到落点 | `scripts/garden.py`、`scripts/paint.py` | 比较纸上的主形与负空间 |
 | 地形、溪流、石与树的位置 | `assets/viewer/compose.js` 的 `PaperLandscape.make` | 关掉树冠和水，先看岸线 |
 | 网格和表面 | `assets/engine/shape.js` 的 `surface`、`crag` | 关掉纹理和细碎法线，看剪影和接缝 |
 | 生境、碰撞与生长 | `habitat.js`、`walk.js`、`arbor.js`、`trees.js` | 收叶看枝，看根部和枝叉 |
@@ -14,10 +14,12 @@
 | 光、相机和绘制顺序 | `studio.js` 的 `cameraAxes`、`createStudio` | 暂停时间，只改变观察方向或主光 |
 | 表面颜色和水 | `paint.js` 中的 GLSL | 关掉水面，检查水下物体有没有正常绘制 |
 | 动物 | `rig.js`、`wildlife.js`、`fauna.js` | 暂停动作，交替看原色和水彩 |
-| 石子和印记 | `play.js`、`brush.js`、`assets/viewer/viewer.js` | 先松手看落地，等它停下再检查图案 |
-| 剖图和自动取景 | `assets/viewer/section.js`、`scripts/capture.mjs` | 固定一个剖切位置，比较正上方和斜上方 |
+| 石子和印记 | `play.js`、`brush.js`、`assets/painting/player.js` | 先松手看落地，等它停下再检查图案 |
+| 二次置景 | `assets/painting/forms.js`、`garden.js`、`cave.js` | 地形、洞室、路、建筑和自定义截面 |
+| 暗部和局部光 | `assets/painting/light.js`、`light.glsl`、`glow.glsl` | [看同机位彩色阴影](lighting.md) |
+| 游戏与取景 | `assets/painting/game.js`、`player.js`、`scripts/review.mjs` | 检查遮挡、触发与进度 |
 
-下文省略的 JS 目录是 `assets/engine/`。千万别把整页内嵌图像或两个 `*-study.js` 原样灌进对话。需要看纹理时先查看图册，按需解出图像。换题材先在项目里 `fork` 独立副本。
+下文省略的基础 JS 目录是 `assets/engine/`。要研究两张内嵌大图，可用 `python3 -B scripts/paint.py swatches ../试色` 导出。`scripts/paint.py / renderer` 在生成时把材质与光照插入原有着色器，检查插入位置是否唯一，保留原始文件供逐段核对。
 
 ## 一、相机只负责看，物体负责承载笔触
 
@@ -48,7 +50,7 @@
 
 会改变剪影、挡光、支撑动物或接触手指的部分，优先建几何。石头的肩角用截面处理。切进石头的细纹可以只改明暗。`brush.js / createNormalTexture` 在 256×256 循环高度场上组合 7、15、28、48、91 个周期的起伏，加入倾斜层理与小凹坑。左右和上下差分编码到 R、G，B 存高度。着色器读取局部坡度后改变受光。它不能修复多边形剪影，也不会给鱼添一道障碍。
 
-云冈是个反例。仅仅把黑色调淡，正侧面仍能看到那颗凸出的眼球。`yungang.js` 在面部连续曲面上定义眉弓、上下睑与眼窝。眼区加密采样，减小局部深度，把暗色放在同一表面，向睑缘平滑收掉切削量。相邻不同密度的环按角位置连接。验证时用近侧面、正面、俯视和侧光，先看轮廓，再看色。照片可以指导比例，尺度只对本模型有效。
+云冈是个反例。仅仅把黑色调淡，正侧面仍能看到那颗凸出的眼球。`yungang.js` 在面部连续曲面上定义眉弓、上下睑与眼窝。眼区加密采样，减小局部深度，把暗色放在同一表面，向睑缘平滑收掉切削量。相邻不同密度的环按角位置连接。验证时用近侧面、正面、俯视和侧光，先看轮廓，再看色。这里的尺度只对本模型有效。
 
 ## 三、让树有生长方向
 
@@ -91,7 +93,7 @@ vec3 ink = w.x * texture(tile, p.zy).rgb
 
 绕相机时，`p` 和 `localNormal` 都留在物体里。移动石头时它们随模型变换。远景用纹理的低分辨率层压下笔丝，保住薄铺的大块颜色。屏幕层的纸纤维和湿边则留给最后的合成。把两类坐标分开，才能既有纸感又能追踪某一笔。
 
-**印记。** `assets/viewer/viewer.js / imprint` 把相机的右、上、视向三条轴分别用石头旋转的逆四元数转回局部坐标，保存九个数、石号和落笔序列。`sketch.js` 重画这张带透明度的印记。重投影只落在目标石的合适一侧。转相机只改变观察角度，石块碰撞滚动才是滑纹测试。用 `--example stone` 复现。
+**印记。** `imprint` 保存石号、投射的右、上、视向三条局部单位轴和落笔序列。如果石块已转动，把相机轴用石块的逆四元数转回局部坐标。`assets/painting/ink.js` 重画带透明度的印记，投到目标石合适的一侧。先转相机，再移动石块，观察图案是否跟着它滚动。[配方](recipe.md) 里有一个最小印记。
 
 ## 五、动物先停住，再让它动
 
@@ -126,4 +128,4 @@ vec3 ink = w.x * texture(tile, p.zy).rgb
 
 卡顿先量每景三角面、可见叶簇、离屏纹理尺寸和水面附加绘制。优先减少远处细枝、重复装饰、过密的独立小物体和不用的附加绘制。保持角色轮廓、眼窝局部、近景生长方向、接触阴影和水下避障质量。不要用全屏降清晰度掩盖几何问题。
 
-继续查 [扩展索引](extension.md)、[验收](qa.md)、[分镜](film.md)。
+继续查 [扩展索引](extension.md)、[验收](qa.md)、[游戏](games.md)。

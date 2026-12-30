@@ -15,17 +15,15 @@ Create an original square watercolor texture sampler with four equal, strictly a
 
 参考 [Liz Chaderton 的动物水彩讲解](https://bristle.studio/tutorials/how-to-paint-animals-and-birds-in-watercolour-with-liz-chaderton/) 中对边缘虚实、局部引水和提色的讨论。本项目把这些画法改写成着色和分层合成，保留原来的鸟眼、关节与动作。
 
-## 带走两张试色纸
-
-在包含 `SKILL.md` 的目录运行。导出的 PNG 是工程渲染时读取的原始图像。整个过程不需要生图服务。
+## 导出或替换试色
 
 ```sh
-python3 scripts/world.py swatches "../试色纸"
-python3 scripts/world.py fork "../试色工坊" --surface "../试色纸/surface.png" --fauna "../试色纸/fauna.png"
-python3 "../试色工坊/scripts/world.py" album "../鸟与花.html" 4 15 --view life
+python3 -B scripts/paint.py swatches ../swatches
+python3 -B scripts/paint.py build assets/painting/examples/gate.json ../garden.html \
+  --surface ../swatches/surface.png --fauna ../swatches/fauna.png
 ```
 
-用自己的试色时，只需把第二条命令的路径换成有权使用的 PNG。也可以只替换一张，未指定的沿用原试色。`fork` 写入一个新目录，编译好的旧页面不会自动变化。继续调用新目录里的 `world.py` 生成页面。脚本会检查 PNG 的方形尺寸和数据块完整性，再原样内嵌。图片元数据也会随图保留，分享前请自行核对来源和隐私。
+每张为 2 × 2 的方形静态 PNG 试色纸。两个参数均可省略，使用内置原稿。替换只对这次输出生效。先导出看分区，再独立画出可合法使用的新材料。不要把实景照片裁来充当纹理。
 
 | 位置 | `surface.png` · [材料原始提示词](plates.md) | `fauna.png` · 动物 |
 |---|---|---|

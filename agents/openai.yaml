@@ -1,4 +1,4 @@
 interface:
   display_name: "山河入纸 · Watercolor Worlds"
-  short_description: "把照片、插画或水彩稿变成可以转动、换光、观察小生灵的三维水彩"
-  default_prompt: "用 $watercolor-worlds 读这张图。保留主角的轮廓、留白和色调，补全看不见的体积，只让符合场景的细节动起来，交付能直接打开的三维水彩网页。"
+  short_description: "从文字或构图出发，画出可转动、可探索的三维水彩小景"
+  default_prompt: "使用 $watercolor-worlds，从我的描述或参考图出发，先画水彩，再完成有空间层次和生机的交互场景，检查前后视角和昼暮光色。"

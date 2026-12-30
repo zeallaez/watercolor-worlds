@@ -1,65 +1,137 @@
-# 场景文件与参数表
+# 让画稿长出背面
 
-一个新景由 `scene.json` 描述，版本为 1。完整的机器约束见 [scene.schema.json](../assets/scene.schema.json)。从 [松石](../assets/examples/pine.json)、[湿地](../assets/examples/reed.json)、[丹霞](../assets/examples/wuyi.json) 等最贴近的一份开始。手工二十景的特殊建筑和骨架另见[代码索引](extension.md)。
+新作品从 `plan.json` 开始。UTF-8，无注释，大小上限 192 KiB，不重复写键名。以下示例可直接保存并执行。所有颜色用六位十六进制字符串，省略井号。摄像机与建模的角度均以度填写。
 
-## 新建、看稿、改稿
-
-以下例子在作品的父目录运行，`SKILL` 指向真实的技能目录。终端中的中文路径也要加引号。
-
-```sh
-python3 "$SKILL/scripts/world.py" new "松岸" --example pine --study-only
-python3 "$SKILL/scripts/world.py" study "松岸"
-python3 "$SKILL/scripts/world.py" validate "松岸"
-python3 "$SKILL/scripts/world.py" build "松岸"
-```
-
-首行要求空目录。用 `--blank` 可从裸地开始，也能设置 `--title`、`--region`、`--seed`。改地点时需要重做资料与构图。`study.html` 先显示试稿或参数草图，关掉弹窗才进入三维。`build` 刷新 `index.html`。命令不会覆盖无本工具标识的同名文档。修改源码和参数，避免直接改已生成的 HTML，以免下一次构建丢失改动。
-
-## 最小完整场景
-
-下面是一幅可直接导入的石头试验。先看左上受光，转身看背光，最后拖起前面的两颗石子。这里只有材质和造型，没有水体或动物。可逐项加回。
+## 汀上 · 可运行的小配方
 
 ```json
 {
-  "version": 1,
-  "title": "一石两影",
-  "region": "想象小景",
-  "seed": 1873,
-  "story": "侧光擦过岩肩，两粒卵石落在细沙上。",
-  "focus": "石面",
-  "sources": [],
-  "study": {
-    "intent": "让大石占住偏左的暗部。",
-    "decision": "前景保留浅色地面，留出两次落石的位置。",
-    "avoid": "细纹切碎亮面。",
-    "anchors": []
+  "title": "汀上",
+  "input": "text",
+  "style": 9,
+  "seed": 371,
+  "brief": {
+    "composition": "一块斜石偏左，右边留出一道亮水",
+    "elements": [
+      "圆石",
+      "小溪",
+      "漂石"
+    ],
+    "mood": "水浅，风很轻"
   },
-  "camera": {"yaw":-12,"pitch":25,"span":3.45,"target":[0,0.58,0],"zoom":1.04},
-  "light": {"day":[-0.7,0.9,0.5],"dusk":[0.85,0.27,-0.17],"start":0},
-  "terrain": {"base":0.11,"roughness":0.036,"frequency":1.5,"surface":"sand","colors":["94816b","cebb93","d2c79c"],"hills":[[-0.56,-0.28,1.4,1.12,0.15]]},
-  "water": null,
-  "rocks": [{"kind":"round","at":[-0.39,-0.32],"size":[1.06,1.28,0.91],"color":"83756a","lean":0.16,"roughness":0.091}],
-  "trees": [],
-  "props": [],
-  "plants": {"grass":0,"bushes":0,"ferns":0,"flowers":0,"gravel":14,"greens":["74824d"],"blooms":["e9c374"]},
-  "stones": [[0.81,0.7,0.24,"7d7366"],[1.33,0.53,0.17,"a39a86"]],
-  "life": [],
-  "brushes": [{"id":41},{"id":18,"water":-35,"strength":0.87},{"id":19},{"id":20}]
+  "art": {
+    "light": "暖光从左边来，水边的影子偏青",
+    "lost": "石脚湿着，浅滩淡入纸白",
+    "found": "挑一小段石脊",
+    "reserve": "右半道水",
+    "motion": "水纹在石边停一下",
+    "omit": "远处的杂物"
+  },
+  "sketch": [
+    [
+      "wash",
+      "73b7af",
+      0.54,
+      4,
+      [
+        [656,204],
+        [908,184],
+        [862,608],
+        [513,668]
+      ]
+    ],
+    [
+      "wash",
+      "a9a18b",
+      0.72,
+      2,
+      [
+        [207,471],
+        [301,238],
+        [500,275],
+        [579,452],
+        [388,520]
+      ]
+    ],
+    [
+      34,
+      0,
+      0.44,
+      1,
+      [
+        [376,402,300,-12],
+        [504,469,141,5]
+      ]
+    ]
+  ],
+  "camera": {
+    "span": 3.11,
+    "target": [0,0.43,0],
+    "zoom": 1.05
+  },
+  "rocks": [
+    {
+      "kind": "round",
+      "at": [-1.02,-0.24],
+      "size": [0.86,1.25,0.71],
+      "color": "938476"
+    }
+  ],
+  "stones": [
+    [
+      -0.45,
+      0.87,
+      0.23,
+      "cdaa77"
+    ]
+  ],
+  "water": {
+    "path": [
+      [1.31,-2.57,0.67],
+      [0.74,0,0.77],
+      [0.3,2.59,0.97]
+    ]
+  },
+  "plants": {
+    "grass": 146,
+    "ferns": 8,
+    "gravel": 18
+  }
 }
 ```
 
-所有顶层字段都要保留。无水写 `null`，无物件写 `[]`。不要把数写成字符串。JSON 必须使用双引号和前导零，不带注释、重复键或尾逗号。文件上限 192 KiB。颜色统一用 6 位十六进制字符串，不写井号。
+```sh
+python3 -B scripts/paint.py draft ../plan.json ../study.html
+python3 -B scripts/paint.py check ../plan.json
+python3 -B scripts/paint.py build ../plan.json ../stone.html
+```
 
-## 标题、证据和试稿
+试稿很简略，目的是先看石的重心、岸线和亮水。想读完整作品可换成 `assets/painting/examples/ridge.json`。实景配方生成的 HTML 不需要联网。
 
-| 字段 | 允许值与用途 |
-|---|---|
-| `version`、`seed` | 版本固定 1。种子取 1 到 2147483646 的整数。先固定种子，再调形。调整物体顺序也可能改变局部随机序列 |
-| `title`、`region`、`story`、`focus` | 依次最多 60、85、700、36 字符。建议标题四至六字、焦点二至四字。长焦点在按钮上折为「生灵」 |
-| `sources` | 最多 20 条。每条必填 `label`、公开的 http 或 https `url`、用途 `use`。上限分别为 120、1500、600 字符。去掉账户、签名和会过期的临时链接 |
-| `study` | 必填 `intent`、`decision`、`avoid` 和 `anchors`。前三项是非空短文，上限 640、640、620 字符 |
-| `study.anchors` | 最多 32 个 `[名称,u,v]`，名称最多 42 字符。u、v 各取 0 到 1。标记只在原稿上使用。参数俯视图另绘制位置和活动范围 |
-| `study.image` | 可省略。仅填同目录里的普通文件名，如 `plate.png`。开头为英文字母、数字、下划线或短横线，后续可加点，最多 110 字符，扩展名小写 png、jpg、jpeg、webp。文件最多 12,000,000 字节，不用外链或符号链接 |
+## 第一阶段 · 画之前
+
+| 字段 | 怎么写 |
+| --- | --- |
+| `title`、`input` | 简短题名。`text` 纯文字，`image` 普通图提炼，`watercolor` 水彩原作。混合输入取真正决定构图的那一种。 |
+| `brief` | `composition` 构图，`elements` 一至十四个元素，`mood` 意境。只能有这三项。 |
+| `style`、`seed` | 选 1–20 的原景笔组。随机种子 1–2147483646 可选，不填时按标题稳定派生。 |
+| `art` | `light` 自定光色，`lost` 融入的边，`found` 提实的笔，`reserve` 留白，`motion` 有来由的动作，`omit` 省去什么。 |
+| `garden` | 选填。景观建议填写，见 [构图](composition.md)。 |
+| `sketch` | 选填。独立二维稿与成品用同一份用笔记录。`--study` 附入的独立水彩成稿优先显示。 |
+
+`prompt` 和 `model` 在这个阶段就能执行。它们输出给宿主 AI 的绘画和建模文字。本地 `build` 使用 AI 写好的空间配方。不要把一段裸文本或 JPEG 当成一个 JSON 文件传入。
+
+### 直接用笔刷画稿
+
+画布宽 1200 高 800，左上为原点，向右和向下为正。逐层画，最多 240 层、3000 个路径点和 48 种笔号、色调与干湿组合。
+
+- `["wash","66998a",0.48,3,[[300,120],[400,350],[530,260]]]` 按闭合线积染。第四项控制边缘扰动，湿面边界会分数次堆叠。至少三点。
+- `["line","585643",0.76,2,[[330,135],[390,257]]]` 断笔勾形，第四项为宽度。两种笔法第四项都取 0.04 到 38。
+- `[34,1,0.6,-1,[[331,346,135,-13]]]` 依次为全局笔号 1–80、深中浅 0–2、透明度、干湿 −1 至 1，最后一组里写任意多笔 `[x,y,直径,旋转角度]`。
+
+## 第二阶段 · 制作模型
+
+`stage` 默认 `land`。`table` 和 `paper` 用平面，禁用水道、起伏、树与活动石子。`region`、`story`、`focus`、`sources` 可选。`detail=[x,y,z,倍率]` 指定近观，倍率 1–8。`mist` 取 0–1。`shadow` 使用 [彩色阴影](lighting.md)，`game` 使用 [游戏配置](games.md)。基础默认值见 `scripts/paint.py / compile_plan`。
 
 ## 坐标与光
 
@@ -67,7 +139,7 @@ python3 "$SKILL/scripts/world.py" build "松岸"
 
 | 字段 | 参数及意义 |
 |---|---|
-| `camera.yaw`、`camera.pitch` | 水平角 −360 到 360，俯角 9 到 87。初看可用 −9 和 27。严格俯视由取景工具或接口的 `top` 实现 |
+| `camera.yaw`、`camera.pitch` | 水平角 −360 到 360，俯角 9 到 87。初看可用 −9 和 27。`top` 采用约 87.4° 的高位俯视 |
 | `camera.span`、`camera.zoom` | 取景范围 2.9 到 6，倍率 0.59 到 4.77。范围增大会留出更多纸，倍率增大会靠近 |
 | `camera.target` | `[x,y,z]`，各轴范围为 ±3、−0.51 到 4.4、±2.6。树梢切顶时先调目标高度和取景范围 |
 | `light.day`、`light.dusk` | 两个朝向光源的向量 `[x,y,z]`，x、z 各 ±4，y 取 0.02 到 4。程序归一化。建议白天高照，日落掠射，水平分量改变方向 |
@@ -75,16 +147,16 @@ python3 "$SKILL/scripts/world.py" build "松岸"
 
 ## 地形、水和石
 
-- `terrain` 必填 `base` 0.02 到 1.2、`roughness` 0 到 0.39、`frequency` 0.1 到 7、`surface` 取 `earth / sand / graniteFloor`、`colors` 依次为低处与泥土、中间色、高处色，以及 `hills`。先用低频的大形。局部细节交给笔刷。
+- `terrain` 可覆写 `base` 0.02 到 1.2、`roughness` 0 到 0.39、`frequency` 0.1 到 7、`surface` 取 `earth / sand / graniteFloor`、`colors` 依次为低处与泥土、中间色、高处色，以及 `hills`。先用低频的大形。局部细节交给笔刷。
 - `hills` 至多 28 项，每项 `[x,z,sx,sz,h]`。中心两轴 ±4，两个展宽 0.07 到 4，高度增量 −1 到 2.5。负值形成低洼。干地最低高度受保护。
 - `water.path` 用 2 至 28 个 `[x,z,半宽]` 表达河道。中心两轴 ±5，半宽 0.14 到 3.9。连续两点间隔要大于 0.01。让两端伸出纸边可画穿过场景的河。用短而宽的一段做池塘。交叉带会连成一片水体。
 - `water.depth` 取 0.13 到 1.22，`bank` 取 0.06 到 1.36，越大越缓。`colors` 依次为浅水、深水。`chop` 波面强度 0 到 1.5，`drift` 漂移 −1.5 到 1.5。四种波带共用这一对风格控制量。
-- `rocks` 最多 32 块固定岩体。必填 `kind`、`at`、`size=[横向半径,地表以上高度,纵向半径]`、`color`。三项范围为 0.07 到 1.87、0.067 到 3.5、0.06 到 1.73。类型为 `round` 圆岩、`slab` 棱块、`danxia` 层状崖、`pillar` 立柱。可加 `rotation` ±360°、`tilt` ±45°、`lean` ±0.85、`roughness` 0 到 0.24。前三者默认 0，倾角主要控制丹霞层理。默认粗糙度分别为丹霞 0.093、立柱 0.108、其他 0.125。
+- `rocks` 最多 32 块固定岩体。必填 `kind`、`at`、`size=[横向半径,地表以上高度,纵向半径]`、`color`。未指定颜色时会取第二支笔的中间色。尺寸的三项范围为 0.07 到 1.87、0.067 到 3.5、0.06 到 1.73。类型为 `round` 圆岩、`slab` 棱块、`danxia` 层状崖、`pillar` 立柱。可加 `rotation` ±360°、`tilt` ±45°、`lean` ±0.85、`roughness` 0 到 0.24。前三者默认 0，倾角主要控制丹霞层理。默认粗糙度分别为丹霞 0.093、立柱 0.108、其他 0.125。
 - `stones` 最多 9 块可拖石。每项 `[x,z,r,颜色]`。中心范围 x ±3，z ±2.31，半径 0.08 到 0.37。满足 `(x/3.08)²+(z/2.36)²<1.04`，初始距离严格大于两半径和的 85%。建议至少留足完整半径和，另检查与树、墙、固定岩石的关系。`plants.gravel` 是静态碎石。
 
 ## 树与草本
 
-`trees` 最多 26 项。每项必填 `kind`、`at`、`height` 0.38 到 3.92、`color`。可加 `lean` ±1.5，默认 0。树根沿用可拖石的椭圆条件。树木总成本限 24，用于控制本版的网格量，和实际植物学分类无关。
+`trees` 最多 26 项。每项必填 `kind`、`at`、`height` 0.38 到 3.92、`color`。省略颜色时取第三支笔的中间色。可加 `lean` ±1.5，默认 0。树根沿用可拖石的椭圆条件。树木总成本限 24，用于控制本版的网格量，和实际植物学分类无关。
 
 | kind | 成本 | 造型特点与限制 |
 |---|---:|---|
@@ -97,7 +169,7 @@ python3 "$SKILL/scripts/world.py" build "松岸"
 
 松、云杉、阔叶和竹的 `abs(lean)` 小于 1.1 倍树高。柳、枫以专用骨架和配色为主，修改 `color` 或 `lean` 不能逐一控制每根枝和每片叶。要定制这两类读[扩展](extension.md)。树根的实际支撑面低于 −0.01 会报错。竹、柳、枫根部的岩面比地面高出 0.102 以上也会报错。
 
-`plants` 每个字段都需要。`grass / bushes / ferns / flowers / gravel` 非负整数上限依次为 1000、45、90、240、280。`greens` 与 `blooms` 各 1 至 10 色。数值给出散布目标，坡度、岩石、间隔及重叠筛选会减少实际数量。丹霞崖顶的少量灌木随 `bushes` 开启。
+`plants` 各字段可以单独覆盖。`grass / bushes / ferns / flowers / gravel` 非负整数上限依次为 1000、45、90、240、280。`greens` 与 `blooms` 各 1 至 10 色。数值给出散布目标，坡度、岩石、间隔及重叠筛选会减少实际数量。丹霞崖顶的少量灌木随 `bushes` 开启。
 
 ## 微小动物和竹筏
 
@@ -121,25 +193,46 @@ python3 "$SKILL/scripts/world.py" build "松岸"
 | `name`、`colors` | 名称最多 36 字符。三色顺序为暗、中、亮。省略沿用母笔 |
 | `angle` | 铺色时笔锋的基准方向，±360°。省略沿用母笔 |
 | `water` | 整数 −100 至 100，默认 0。负数偏干、正数偏湿，第三笔也参与叶缘处理 |
-| `strength` | 0 至 1.85，默认 1。工坊面板中显示为 0% 至 185% |
+| `strength` | 0 至 1.85，默认 1 |
 | `size`、`turn` | 大小 36 至 270 的整数百分比，默认 100。额外转角 ±180 的整数度，默认 0。改变模型采样时的尺寸与方向 |
 
-## 版本与分享
+可加最多六条 `inlets`，每一条都使用与 `water.path` 一样的格式。必须有主水面。新布局要在浏览器中查生物、船、树与岸的实际接触。编译时只检查能从字段确定的限制。
 
-```sh
-python3 "$SKILL/scripts/world.py" collect "三景.html" "松岸" "溪弯" "竹影"
-python3 "$SKILL/scripts/world.py" pack "松岸" "松岸-v1.zip"
-python3 "$SKILL/scripts/world.py" demo "工坊.html"
+## 造型库
+
+`objects` 最多 240 个对象。每件给出 `kind` 与 `at=[x,y,z]`。普通构件在局部坐标建模，再按 `scale / angle / pitch / roll` 转换。尺寸都使用场景单位。复杂造型有额外预算，先减少远处的 `steps` 或重复的小物。
+
+| 构件 | 关键参数与用途 |
+| --- | --- |
+| `box`、`ellipsoid` | `size` 依次填写三轴全长或三个半径 |
+| `prism` | `profile` 为 XY 面按边界顺序排列的凸多边形，不重复起点。`depth` 向 Z 轴两侧挤出。适合山墙 |
+| `lathe` | `profile` 按顺序给出 `[y,r]`。围绕 Y 旋转。做杯子时沿外侧升到唇口，再沿内侧返回 |
+| `loft` | `profile` 依次写 `[x,y,z,rx,rz]` 椭圆截面，适合收颈器皿、船身和不对称塔身 |
+| `sweep`、`ribbon` | `path` 写 `[x,y,z,r]`，沿线生成圆管或飘带。`ribbon.curve` 控制截面弧度 |
+| `taper` | `end` 局部终点，`radius` 起始半径，`tip` 末端半径 |
+| `rail` | `radius,height,count,tip` 组成圆栏杆。至少三根，柱径比圆环小 |
+| `steps` | `end` 局部终点，`width,count` 设宽度和级数，`foot` 可填基础局部高度。俯看所有踏步沿同一水平轴前进 |
+| `spoon` | 预制小匙，见 `cup.json` |
+
+曲面控制点数为 2–72，插值细分 `steps` 为 1–14。半径非负，剖面变化不宜过急。给普通构件填 `color` 和 `material`。可用 `limewash glass beacon glaze metal tea paper pigment wood tile rock bark stonework plaster cloth sand granite bloom`。`motion` 可选 `still bob pendant sway turn breathe`，调节 `phase` 与 `strength`。动作对象与装饰的完整碰撞需按用途另做。
+
+### 复合对象
+
+| 类别 | 主要参数 |
+| --- | --- |
+| `moonGate / screen / pavilion` | 墙宽 `width`、高 `height`，月门半径 `radius`。留出足够墙厚。亭子看 `cave.json` |
+| `grotto / cascade` | 前者设 `width,height,depth,radius`。洞口必须小于岩体。后者 `end` 是相对起点的偏移，另可填 `width,count`，需要水面 |
+| `landing / skiff / bridge` | 埠头 `width,depth,count`，舟篷 `hood` 选 `none,raft,covered`，桥填 `width`。船必须有水道 |
+| `granite / basalt / snag / reed` | 岩柱 `height,radius`，花岗岩还可加 `lean`。枯枝与芦草可调 `height` |
+| `house / lantern / stilt / yurt` | 民居可调 `height`，灯、架空小屋与毡房见 `assets/painting/forms.js` |
+| `frog / leiothrix / petals / steam` | 青蛙、相思鸟、飘落与蒸气。花瓣设 `count,spread,height`；蒸气设 `height` |
+
+复合类型使用各自的支撑与配色。部分会按 `x,z` 重新寻找地表，不保证通用旋转和材质选项。先参照相应实例。可在 `scripts/paint.py` 的 `SPECIAL / FIELDS` 逐项核对。
+
+## 在可移动石头上盖印
+
+```json
+{"imprint":{"stone":1,"axes":[1,0,0,0,1,0,0,0,1],"dabs":[[2,0,153,229,113,0,0.91,1]]}}
 ```
 
-`collect` 可合并 1 至 24 份配方。`new`、`build`、`collect`、`pack` 加 `--gallery` 会附带手工二十景。`demo` 自带三份配方和二十景，若另有五张四联原稿，在末尾加 `--plates "画稿"`，目录须含 `1.png` 至 `5.png`。典型单页以 `#1` 打开第一景，`#study` 打开试稿，带图库时 `#ref-09` 直达九寨沟。
-
-工坊内导出单页会保留一份配方、所选试稿、笔触设置及日暮混合量。动画时刻、拖动后的位置、临时镜头和落石痕迹仅属于当前会话。要记住机位，在 JSON 里改 `camera`，要记录当前画面可直接留影。`pack` 按磁盘上的参数重建，包含 `index.html`、`scene.json`、关联试稿、可选 `concept.txt`、`shots.json` 和清单。打包前确认这些附件可以分享。
-
-## 可选的石上印记
-
-要看已印好的例子，执行 `new "试笔" --example stone`，打开后选「笔触 → 找印记」。[带印记的例子](../assets/examples/stone.json)与上面的最小空白版使用相同地形。也可以点「试笔纸」，选择笔形、深中浅与干湿，轻点盖印或拖动叠色，指定落笔石块。一次只能保留一张石面图案，图案里可有多笔。每一景可暂存各自的试笔纸。先保存要留的透明笔迹。
-
-在可编辑场景中，「印到石上」后导出的 `scene.json` 多出可选字段 `imprint`。不用手写。`stone` 是从 1 开始的活动石序号。`axes` 是三条正交单位轴在石块局部空间的坐标，按右、上、朝观察者展开为九个数。`dabs` 存 1 至 1100 组 `[笔槽0到3,色阶0到2,x,y,直径,弧度,覆盖量,干湿档]`。落点用 512 × 512 试印方图的像素单位，干湿取 −1、0、1。使用对应的真实笔形重绘。改变同一笔槽的笔号或颜色也会改变下次重放的图案。
-
-想只保留原色可「洗掉印记」。调整石头顺序时也要检查目标石编号。导出单页可保存已印下的图案，未印的练习笔迹请另存透明 PNG。图库的专用二十景支持试笔、落印与留影，不导出场景参数。
+把该字段合并到有可拾石的配方。石号从 1 起，三条单位正交轴依次是局部右、上、朝向。每笔记录 `[当前四支笔中的序号0–3,深中浅0–2,x,y,直径,弧度,透明度,干湿整数]`。坐标在 512 × 512 的局部画布上。干湿为 −1、0、1。最多 1100 笔。`sketch` 用全局笔号和角度，`imprint` 用槽位和弧度。

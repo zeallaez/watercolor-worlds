@@ -1,0 +1,40 @@
+*{box-sizing:border-box}
+:root{--text:#343932;--sub:#686756;--ink:#943e2a;--paper:#f8f5eb;--rule:#635b4033;font:15px/1.6 "Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",serif;color:var(--text);background:var(--paper)}
+html,body,main{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden}
+[hidden]{display:none!important}body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}canvas.near{cursor:pointer}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:1em;left:max(env(safe-area-inset-left),3.4vw);right:max(env(safe-area-inset-right),3.4vw);pointer-events:none}
+header{top:max(env(safe-area-inset-top),4vh);align-items:flex-start}
+footer{bottom:max(env(safe-area-inset-bottom),3.8vh)}
+h1,p{margin:0}h1{font-size:clamp(22px,2.37vw,37px);font-weight:600;letter-spacing:.1em;line-height:1.4;overflow-wrap:anywhere}
+.caption{max-width:min(46vw,39em);text-shadow:0 1px 7px #fffaf3}
+#story,#hint{font-size:13px;color:var(--sub);letter-spacing:.08em;line-height:1.8}#story{margin-top:.45em;max-width:25em}
+nav,.utility{display:flex;align-items:center;pointer-events:auto}
+button{appearance:none;border:none;background:transparent;font:inherit;white-space:nowrap;position:relative;letter-spacing:.08em;color:inherit;cursor:pointer;padding:.44em .95em;border-radius:4px;min-height:41px}
+.utility button{font-size:14px;color:var(--sub)}
+.utility button+button:before,nav button+button:not(:last-child):before{content:"";position:absolute;left:0;top:35%;height:30%;width:1px;background:var(--rule)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button:hover,button[aria-current=true]{color:var(--ink)}
+#light{background:var(--ink);color:#fffaf1;margin-left:.65em;padding:.38em 1.14em;min-height:36px}
+#light[aria-pressed=true]{background:#46516a}
+#load,#error{position:absolute;inset:0;display:grid;place-content:center;text-align:center;letter-spacing:.16em;padding:10vw;background:var(--paper);white-space:pre-wrap;overflow:auto}
+#error{color:var(--ink);user-select:text;-webkit-user-select:text;letter-spacing:normal}
+dialog{max-width:94vw;background:var(--paper);border:none;padding:.8em;box-shadow:0 16px 70px #413a3233;text-align:right}
+dialog::backdrop{background:#28271f66}dialog img{display:block;max-height:79dvh;max-width:90vw}
+body[data-clean] :is(header,footer),body:not([data-state=ready]) :is(header,footer){display:none}
+@media(max-width:740px),(max-height:520px){
+  :root{font-size:14px}
+  .caption{max-width:58vw}#story{max-width:69vw;font-size:12px;line-height:1.6;letter-spacing:.03em}
+  h1{font-size:22px}
+  header{top:calc(15px + env(safe-area-inset-top));gap:0}footer{bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:column;gap:.5em}
+  button,.utility button{font-size:14px;padding:.34em .63em}
+  .utility{flex-wrap:wrap;justify-content:flex-end}
+  #hint{letter-spacing:.03em;font-size:12px}
+  #light{margin-left:.25em}
+}
+@media(max-height:530px){#hint,#story{display:none}footer{align-items:flex-end}header{top:2vh}footer{bottom:2vh}nav,.utility{background:#faf7ecbd;border-radius:4px}}
+@media(max-width:510px){nav{max-width:100%;justify-content:center;flex-wrap:wrap}nav button{padding:.32em .56em}#light{padding:.32em .81em}}
+@media(max-width:395px){button,.utility button{font-size:13px;padding:.32em .55em}#story{display:none}#light{padding:.32em .85em}}
+@media(max-width:375px){nav button{font-size:12px;padding:.32em .4em}}
+@media(max-width:320px){h1{font-size:18px}.caption{max-width:42vw}.utility{max-width:55vw}}

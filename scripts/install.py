@@ -56,7 +56,7 @@ def run(args):
     print("Manifest",check_integrity())
     files=members(ROOT)
     expected=digest(files)
-    if "SKILL.md" not in expected or "scripts/world.py" not in expected:
+    if "SKILL.md" not in expected or "scripts/paint.py" not in expected:
         raise ValueError("请保留压缩包中的 "+SLUG+" 文件夹名及完整内容。")
     if "assets/SHA256SUMS" in expected:
         named={row.split("  ",1)[1] for row in (ROOT/"assets"/"SHA256SUMS").read_text("utf8").splitlines()}

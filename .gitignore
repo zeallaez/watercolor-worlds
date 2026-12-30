@@ -2,11 +2,6 @@
 __pycache__/
 *.py[cod]
 node_modules/
-/gallery.html
-/my-scene/
-/my-scene.zip
-/review/
-/engine-copy/
 *.log
 .env
 .env.*

@@ -29,7 +29,12 @@ const PaperLandscape=(()=>{
   }
   function terrain(recipe){
     const {terrain:g,water:q,seed,camera,light}=recipe;
-    const edge=q?river(q.path):null;
+    const channels=q?[q.path,...(recipe.artwork?.inlets||[])].map(river):[];
+    const edge=(x,z)=>{
+      let d=Infinity;
+      for(const branch of channels)d=min(d,branch(x,z));
+      return d;
+    };
     const [low,mid,high]=g.colors;
     const bank=(x,z)=>edge(x,z)+.045*fnNoise(2.7*x,2.7*z,seed+19)+.026*fnNoise(x*6,z*6,seed);
     const height=(x,z)=>{
@@ -63,12 +68,13 @@ const PaperLandscape=(()=>{
     const base=min(bottom-.12*h-.048,w.waterTint&&r.kind==="danxia"?-.27:bottom);
     const top=w.y(x,z)+h;
     const kind=r.kind,red=kind==="danxia",column=kind==="pillar";
+    const broken=kind==="slab"&&r.tilt!=null;
     const tall=column||red,tilt=Math.tan((r.tilt||0)*degree),salt=seed%173;
     const rough=r.roughness??(red?.093:column?.108:.125);
     const exponent=kind==="round"?.84:kind==="slab"?.41:column?.81:.423;
     const profile=t=>pow(max(0,1-pow(abs(t*2-1),red?4.9:column?3.1:2.9)),red?.26:column?.39:.36)*(column?1.242-.49*t:red?1.158-.32*t:1);
     w.rock(x,z,[a,(top-base)*.5,b],r.color,{m:red?mat.shore:mat.rock,y:(top+base)*.5,angle,exponent,rough,
-      leanX:(r.lean??0)*.5,flutes:column?.085:.014,profile,waterworn:kind==="round",sides:red?93:tall?48:kind==="round"?44:32,rows:red?66:tall?37:kind==="round"?27:23,
+      leanX:(r.lean??0)*.5,flutes:column?.085:.014,profile,waterworn:kind==="round"||broken,sides:red?93:broken?66:tall?48:kind==="round"?44:32,rows:red?66:broken?29:tall?37:kind==="round"?27:23,
       baseTint:red?"524147":"525962",topTint:"f9ddb4",
       finish(v,{t,dx,dz,k,fold}){
         const [X,Y,Z]=v.p;
@@ -95,6 +101,16 @@ const PaperLandscape=(()=>{
           v.c=tint(v.c,"412939",clamp(.84*joint+.61*ledge+.34*(1.-smooth(.018,.221,Y))));
           v.c=tint(v.c,"d8ad7c",.21*smooth(.76,.93,t));
         }else{
+          if(broken){
+            const stratum=fnNoise(X*3.11,Z*3.87,388)+.36*fnNoise(X*14.7,Z*11.3,salt);
+            const g=X*4.71-Z*1.523+Y*2.318+.304*sin(Y*8.)+.079*stratum;
+            const f=abs(g/1.693-Math.round(g/1.693));
+            const join=(1-smooth(.003,.063,f))*(.73+.42*stratum);
+            const flake=.56*stratum+.276*fold;
+            v.p[1]+=smooth(.0,.7,t)*((X-x)*tilt+.104*a*flake-.099*join*min(a,.44));
+            v.c=tint(v.c,"474358",clamp(.47*join+.063*(.5-flake)));
+            v.c=tint(v.c,"c59454",.483*smooth(.24,.756,flake)*smooth(.67,.983,t));
+          }
           v.c=tint(v.c,"504b4f",.27*(1.-smooth(.009,.126,Y)));
         }
       }});
@@ -107,13 +123,24 @@ const PaperLandscape=(()=>{
       [.065,.082,.072,.061,.053,.034,.02,.008].map(x=>h*x),"614333",{old:true,steps:8,sides:28,grooves:1.12,scars:true});
     for(let i=0;i<5;i++){
       const a=i*2.39996,root=bud(trunk,.153);
-      const path=[root.p];
-      for(let k=1;k<=5;k++){
-        const v=k/5,q=polar(p,a+.199*sin(k*.72),0,h*v*(.211+.128*(i%2)));
-        q[1]=min(path.at(-1)[1]+.04,bed(q[0],q[2])+h*(.035-.063*v));
-        path.push(q);
+      // Probe the rock along the root before growing it. Turn into a seam
+      // or stop at the lip instead of hanging a long leg over the cliff.
+      const path=[root.p,shift(p,.041*h*cos(a),.028*h,.041*h*sin(a))];
+      for(let k=1;k<=8;k++){
+        const v=k/8,prior=path.at(-1);
+        let chosen=null;
+        for(const steer of [0,.31,-.31,.69,-.69]){
+          const q=polar(prior,a+.239*sin(k*.65)+steer,0,h*(.027+.014*(i%2)));
+          const ground=bed(q[0],q[2]),target=ground+h*(.023-.044*v);
+          if(target<prior[1]-.077*h||target>prior[1]+.051*h)continue;
+          q[1]=target;chosen=q;break;
+        }
+        if(!chosen)break;
+        path.push(chosen);
       }
-      timber(m,path,[.048,.041,.033,.021,.014,.002].map(v=>h*v),"644532",{parent:trunk,steps:4,sides:9});
+      if(path.length<3)path.push(shift(path.at(-1),0,-.079*h,0));
+      else path.at(-1)[1]-=.031*h;
+      timber(m,path,path.map((_,k)=>h*(.002+.046*(1-k/(path.length-1))**1.36)),"644532",{parent:trunk,steps:4,sides:9});
     }
     // Stagger lateral buds. Each bough bears a shoulder and a younger
     // ascending tip. Gaps at the low crown let the paper show through.
@@ -122,13 +149,28 @@ const PaperLandscape=(()=>{
       [.736,-.525,.217,-.281,.378],[.792,.43,.193,.128,.342],[.891,-.38,.153,.112,.282],[.979,.046,.104,-.082,.329]];
     for(const [i,[s,x,y,z,r]] of laterals.entries()){
       const joint=bud(trunk,s);
-      const end=shift(joint.p,h*x*hand,h*y,h*z);
+      let end=shift(joint.p,h*x*hand,h*y,h*z);
+      if(w.buildings?.length||w.highCliffs){
+        let ok=false;
+        for(const [a,s] of [[0,1],[.54,.89],[-.68,.83],[1.13,.71],[-1.36,.63]]){
+          const direction=spinY([h*x*hand*s,h*y,h*z],a);
+          const alternative=add(joint.p,direction);
+          if([.34,.56,.79,1.].some(t=>{
+            const q=blend3(joint.p,alternative,t);
+            return PaperGarden.nearRoof(w,q,h*r*(t+.27))||bed(q[0],q[2])>q[1]-h*r*.45;
+          }))continue;
+          end=alternative;ok=true;break;
+        }
+        if(!ok)continue;
+      }
       const r0=min(joint.r*.73,h*r*.084);
       const limb=grownLimb(m,trunk,joint,end,r0,r0*.27,"65482e",{curl:.179,phase:i,load:.27,spring:.31});
       for(let j=0;j<3;j++){
         const n=bud(limb,[.486,.776,1][j]);
         const tx=x>0?1:-1;
         const sprout=shift(n.p,h*r*.42*tx*hand,h*r*(.27+j*.037),h*r*(j===0?-.47:j===1?.45:.087));
+        if(w.buildings?.length&&PaperGarden.nearRoof(w,sprout,h*r*1.046))continue;
+        if(w.highCliffs&&bed(sprout[0],sprout[2])>sprout[1]-.26*r*h)continue;
         const twig=shoot(m,n,sprout,h*r*.034,"664832",{bend:-.15,curl:.16,wind:.008,tip:.32});
         pinePad(w,bud(twig,1),h*r*(j===2?1.07:.782),tone(hue,w.rand(.84,1.14)),j===0);
       }
@@ -219,7 +261,8 @@ const PaperLandscape=(()=>{
     }else if(["swift","gull","bat"].includes(kind)){
       const high=max(0,y)+(v.height??1.5);
       a=flyer(w,kind,[x,high,z],s,(t,gust)=>{
-        const u=.78*t,px=x+rx*cos(u),pz=z+rz*sin(u)*(.73+.17*sin(u));
+        const u=(.731+.109*sin(3.7*phase))*t+.227*sin(.524*t+phase);
+        const px=x+rx*cos(u),pz=z+rz*sin(u)*(.79+.17*sin(u+.7*phase));
         return [px,max(bed(px,pz)+s*.62,high+.173*sin(2.17*u)+.18*gust),pz];
       },phase);
     }else{
@@ -228,6 +271,10 @@ const PaperLandscape=(()=>{
       const drift=a.animate;
       a.animate=(self,...args)=>{
         drift(self,...args);
+        if(kind==="firefly"){
+          self.stretch*=.041+.295*smooth(.31,.95,w.evening);
+          self.hidden=w.evening<.15;
+        }
         self.p[2]=z+(self.p[2]-z)*(rz/rx);
         self.p[1]=max(self.p[1],bed(self.p[0],self.p[2])+s*.48);
       };
@@ -261,9 +308,18 @@ const PaperLandscape=(()=>{
   function make(spec){
     if(spec.album){
       const w=paintings[spec.album-1]().finish();
-      w.zoom=1;w.evening=spec.light?.start??0;return w;
+      w.zoom=1.095;w.evening=spec.light?.start??0;
+      w.residents=w.residents||[];w.propActors=w.propActors||[];
+      return w;
     }
     const w=terrain(spec);
+    const air=spec.artwork?.shadow;
+    w.bareStage=!!spec.artwork&&spec.artwork.stage!=="land";
+    if(air){
+      if(air.sky)w.zenith=rgb(air.sky);
+      if(air.dusk)w.twilight=rgb(air.dusk);
+      w.shadowMix=air.strength??1;
+    }
     w.customInk=true;w.residents=[];w.propActors=[];
     w.rockSections=[];
     spec.rocks.forEach((r,i)=>{
@@ -273,8 +329,9 @@ const PaperLandscape=(()=>{
     });
     // Measure support on the generated triangles, not on an unmodified
     // height function. A ledge pine can grow above the river bed.
+    if(spec.artwork)PaperForms.build(w,spec);
     const bed=walkingSurface(w,-3.7,-2.95,3.7,2.95);
-    spec.trees.forEach((t,i)=>w.detail(spec.seed+421*i,()=>tree(w,t,bed)));
+    spec.trees.forEach((t,i)=>w.detail(spec.seed+421*i,()=>tree(w,spec.artwork?PaperGarden.growAt(w,t,bed,spec,i):t,bed)));
     spec.rocks.forEach((r,i)=>{if(r.kind==="danxia"&&spec.plants.bushes)w.detail(spec.seed+893*i+72,()=>summit(w,r,bed,spec.plants.greens));});
     spec.props.forEach(v=>raft(w,v,bed));
     w.stonesAt(spec.stones);
@@ -282,9 +339,12 @@ const PaperLandscape=(()=>{
       ["8c796b","b39c83","9d9181","97846b","b9a68d"],.023,.103);
     grow(w,spec.plants,spec.seed);
     spec.life.forEach(v=>visitor(w,v,bed));
+    if(spec.artwork)PaperForms.bringToLife(w,spec,bed);
     const hero=w.residents[0]||w.propActors[0];
     if(hero){
       w.follow=hero;w.focus(...hero.p,hero.swimSize?4.32:hero.nature?3.88:2.7);
+    }else if(w.animal&&w.focusPoint){
+      // A rig carries its own perch, contact points and close-up.
     }else if(w.treeStudy){
       const [x,y,z,zoom]=w.treeStudy;w.focus(x,y,z,zoom);
     }else if(w.stones.length)w.focus(...w.stones[0].position,3.6);

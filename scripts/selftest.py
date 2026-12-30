@@ -1,135 +1,166 @@
 #!/usr/bin/env python3
-"""Offline release and installation exercises. Writes only to a temporary directory."""
-from pathlib import Path
-import hashlib
+"""Check compilation, plan validation, safe output and project-only installation."""
 import json
-import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
-import zipfile
+import unittest
 
-sys.dont_write_bytecode=True
+sys.dont_write_bytecode = True
+import paint
 import world
 
-def ok(condition,message):
-    if not condition:
-        raise RuntimeError(message)
+EXAMPLES = paint.ART / "examples"
 
-def execute(script,*args,success=True):
-    cmd=[sys.executable,"-B",str(script),*map(str,args)]
-    result=subprocess.run(cmd,capture_output=True,env={**os.environ,"PYTHONUTF8":"1"})
-    details=result.stdout.decode("utf8","replace")+result.stderr.decode("utf8","replace")
-    ok((result.returncode==0)==success,repr(cmd)+"\n"+details[-480:])
-    ok("Traceback" not in details,details[-480:])
-    return details
 
-def expect_invalid(value,key):
-    try:
-        world.validate(value)
-    except ValueError as error:
-        ok(key in str(error),str(error)+" missing "+key)
-        return
-    raise RuntimeError("unexpectedly accepted "+key)
+def example(name):
+    return world.read_json(EXAMPLES / (name+".json"))
 
-def main():
-    core=world.ROOT/"scripts"/"world.py"
-    install=core.with_name("install.py")
-    def cli(*args,**options):
-        return execute(core,*args,**options)
-    cli("doctor")
-    with tempfile.TemporaryDirectory(prefix="watercolor-") as tmp:
-        dest=Path(tmp)/"Example 画室"
-        dest.mkdir()
-        start=dest/"水岸"
-        cli("new",start,"--blank","--study-only")
-        ok(not (start/"index.html").exists(),"unexpected 3D build")
-        ok((start/"study.html").is_file(),"missing study")
-        cli("new",start,success=False)
-        original=b"other document"
-        (start/"index.html").write_bytes(original)
-        cli("build",start,success=False)
-        ok((start/"index.html").read_bytes()==original,"clobber")
-        src=dest/"场景"
-        cli("new",src,"--example","wuyi")
-        cli("study",src);cli("build",src);cli("validate",src)
-        p=src/"scene.json"
-        config=json.loads(p.read_text("utf8"))
-        for key,val in [("oops",22),("seed",-1),("seed",True),("version",2),("brushes",[]),("water",None)]:
-            expect_invalid({**config,key:val},"props" if key=="water" else key)
-        expect_invalid({**config,"study":{**config["study"],"image":"../x.png"}},"image")
-        expect_invalid({**config,"study":{**config["study"],"image":"a.png\n"}},"image")
-        expect_invalid({**config,"stones":config["stones"]*2},"stones")
-        expect_invalid({**config,"light":{**config["light"],"start":float('nan')}},"light")
-        expect_invalid({**config,"sources":[{**config["sources"][0],"url":"https://a@b.example/" }]},"sources")
-        for malformed in ['{"seed":1,"seed":1}', '{"seed":NaN}',"["*3000,"{"+" "*205000]:
-            p.write_text(malformed,"utf8")
-            cli("validate",src,success=False)
-        config["title"]="松 <石> & 水"
-        config["story"]="</script> & @@TITLE@@ \u2028 试"
-        p.write_text(world.pretty(config),"utf8")
-        cli("build",src)
-        a=(src/"index.html").read_text("utf8")
-        ok(config["story"] not in a and "松 &lt;石&gt; &amp; 水" in a,"escaping")
-        cli("build",src)
-        ok((src/"index.html").read_text("utf8")==a,"unstable offline bundle")
-        stamp=world.read_json(world.EXAMPLES/"stone.json")
-        world.validate(stamp)
-        expect_invalid({**stamp,"stones":[]},"imprint")
-        bad={**stamp["imprint"],"axes":[0]*9}
-        expect_invalid({**stamp,"imprint":bad},"axes")
-        for name in ("pine","reed","stone"):
-            cli("new",dest/name,"--example",name)
-        cli("collect",dest/"全册.html",src,dest/"pine",dest/"reed","--gallery")
-        cli("demo",dest/"demo.html")
-        album=dest/"观像.html"
-        cli("album",album,17,9,4,"--view","eyes")
-        body=album.read_text("utf8")
-        ok('"selection":[17,9,4]' in body and '"first":"eyes"' in body and '"cards":[]' in body,"selection")
-        for options in [(1,1),(23,),(9,"--view","eyes"),(17,"--view","wood")]:
-            cli("album",album,*options,success=False)
-            ok(album.read_text("utf8")==body,"invalid selection overwrote publication")
-        zipname=dest/"景.zip"
-        cli("pack",src,zipname);cli("pack",src,zipname,success=False)
-        with zipfile.ZipFile(zipname) as z:
-            ok(z.testzip() is None and "landscape/shots.json" in z.namelist(),"archive")
-            for row in z.read("landscape/SHA256SUMS").decode().splitlines():
-                sha,name=row.split("  ",1)
-                ok(hashlib.sha256(z.read("landscape/"+name)).hexdigest()==sha,"digest "+name)
-        tiles=dest/"颜料"
-        cli("swatches",tiles)
-        cli("swatches",tiles,success=False)
-        assert (tiles/"fauna.png").stat().st_size>1024
-        broken=dest/"损坏的试色.png"
-        broken.write_bytes((tiles/"surface.png").read_bytes()[:200])
-        copy=dest/"替换试色"
-        cli("fork",copy,"--surface",broken,success=False)
-        ok(not copy.exists(),"incomplete fork")
-        cli("fork",copy,"--surface",tiles/"surface.png","--fauna",tiles/"fauna.png")
-        execute(copy/"scripts/world.py","swatches",dest/"读回")
-        for p in tiles.glob("*.png"):
-            ok(p.read_bytes()==(dest/"读回"/p.name).read_bytes(),"changed image bytes")
-        fork=dest/"自定义"
-        cli("fork",fork);cli("fork",fork,success=False)
-        ok(not os.path.samefile(fork/"scripts/world.py",core),"not an independent engine")
-        execute(fork/"scripts/world.py","doctor")
-        print("OK  authoring, rejection, preservation, deterministic build, project ZIP, independent engine")
-        project=dest/"project 画廊";project.mkdir()
-        def deploy(*args,**options):
-            return execute(install,"--project",project,*args,**options)
-        deploy("--check",success=False)
-        deploy("--client","kimi","--client","codex")
-        deploy("--client","antigravity","--client","deepseek","--check")
-        claude=project/".claude"/"skills"/"watercolor-worlds"
-        ok(not claude.exists(),"scope")
-        deploy();deploy("--check")
-        execute(claude/"scripts/world.py","doctor")
-        (claude/"SKILL.md").write_text("preserve me","utf8")
-        deploy(success=False);deploy("--upgrade");deploy("--check")
-        backups=list((project/".watercolor-worlds-archive").rglob("SKILL.md"))
-        ok(len(backups)==1 and backups[0].read_text("utf8")=="preserve me","rollback copy")
-        print("OK  project-only installation, host paths, file comparison, upgrade backup")
-    print("PASS  Run capture.mjs check separately for a browser test.")
+
+def invoke(script, *args, ok=True):
+    result = subprocess.run([sys.executable, "-B", str(world.ROOT/"scripts"/script),
+                             *map(str, args)], capture_output=True, encoding="utf-8")
+    if bool(result.returncode) == ok:
+        raise AssertionError(f"{script} {args}\n{result.stdout}\n{result.stderr}")
+    return result
+
+
+class ArtTests(unittest.TestCase):
+    def test_sources(self):
+        world.check_integrity()
+        self.assertEqual(len(world.ENGINE), 31)
+        self.assertEqual(len(set(world.ENGINE)), 31)
+        self.assertEqual(sum(len(paint.palette(i)) for i in range(1,21)), 80)
+        for i in range(1,21):
+            self.assertTrue(paint.exemplar(i)["title"])
+
+    def test_plans(self):
+        sources = set()
+        for path in sorted(EXAMPLES.glob("*.json")):
+            with self.subTest(path=path.name):
+                p = world.read_json(path)
+                sources.add(p["input"])
+                self.assertIn(p["brief"]["composition"], paint.prompt(p))
+                self.assertIn(p["garden"]["lead"][0], paint.garden.model_prompt(p))
+                self.assertIn("artwork", paint.compile_plan(p))
+        self.assertEqual(sources, {"image","watercolor","text"})
+
+    def test_draft_first(self):
+        p = example("ridge")
+        for k in list(p):
+            if k not in ("title","brief","art","style","input","sketch"):
+                del p[k]
+        draft = paint.draft(p)
+        self.assertIn("study-only", draft[:120])
+        self.assertNotIn("WatercolorEngine", draft)
+        p["objects"] = [{"kind":"ellipsoid","size":[.2,.37,.21],"at":[0,.5,0]}]
+        self.assertIn(","+str(paint.compile_plan(p)["seed"])+"))", draft)
+        p["sketch"] = []
+        with self.assertRaises(ValueError):
+            paint.draft(p)
+
+    def test_no_implicit_photo_or_script(self):
+        for key in ("photo","logic","url","plate","source","image","texture"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                paint.compile_plan({**example("cup"), key:"anything"})
+        p = example("cup")
+        p["brief"]["palette"] = "sampled"
+        with self.assertRaises(ValueError):
+            paint.prompt(p)
+        p = example("cup")
+        p["title"] = "</title><script>throw 'bad'</script>"
+        page = paint.page(p)
+        self.assertNotIn(p["title"], page)
+        self.assertNotIn('src="http', page)
+        self.assertIn("connect-src 'none'", page)
+        payload = re.search(r'id="spec" type="application/json">(.*?)</script>',page)[1]
+        self.assertEqual(json.loads(payload)["scene"]["title"], p["title"])
+        self.assertIsNone(json.loads(payload)["plate"])
+
+    def test_ill_formed_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fn=Path(tmp)/"model.json"
+            fn.write_text('{"x":1,"x":2}',encoding="utf-8")
+            with self.assertRaises(ValueError):
+                world.read_json(fn)
+            with self.assertRaises(ValueError):
+                world.project(world.ROOT / "out.html")
+
+    def test_geometry(self):
+        base=example("bridge")
+        for invalid in [
+            {"style":0}, {"seed":False}, {"shadow":{"strength":1.01}},
+            {"shadow":{"sky":"00FF00FF"}}, {"water":None,"inlets":[[[0,0,.2],[1,0,.2]]]},
+            {"trees":[{"kind":"pine","height":2,"at":[3.04,2.22]}]},
+            {"garden":{**base["garden"],"reserve":[]}},
+            {"stones":[[0,0,.25,"a2b3c4"],[0,.1,.24,"a2b3c4"]]},
+            {"life":[{"kind":"minnow","at":[0,0],"range":[.1,.2],"scale":.5}]},
+            {"objects":[{"kind":"steps","at":[0,0,0],"end":[0,2,0]}]},
+            {"objects":[{"kind":"sweep","at":[0,0,0],"path":[[0,0,0,.1],[0,0,0,.02]]}]},
+            {"objects":[{"kind":"prism","at":[0,0,0],"profile":[[0,0],[1,1],[0,1],[1,0]]}]},
+            {"objects":[{"kind":"grotto","at":[0,0,0],"radius":2.1}]},
+            {"objects":[{"kind":"moonGate","at":[0,0,0],"width":1,"radius":.7}]},
+            {"sketch":[["wash","f0f3e2",.6,2,[[5,5]]]]}
+        ]:
+            with self.subTest(change=str(invalid)[:60]), self.assertRaises(ValueError):
+                paint.compile_plan({**base,**invalid})
+        for pts in ([[0,0],[0,1],[1,0]], [[1,0],[0,1],[0,0]]):
+            paint.compile_plan({**base,"objects":[{"kind":"prism","at":[0,0,0],"profile":pts}]})
+
+    def test_local_imprint(self):
+        p=example("gate")
+        p["imprint"]={"stone":1,"axes":[1,0,0,0,1,0,0,0,1],
+                      "dabs":[[2,0,153,229,113,0,.91,1]]}
+        paint.compile_plan(p)
+        p["imprint"]["axes"][1]=.3
+        with self.assertRaises(ValueError):
+            paint.compile_plan(p)
+
+    def test_game(self):
+        p=example("cave")
+        self.assertEqual(len(paint.compile_plan(p)["artwork"]["game"]["spots"]),2)
+        p["game"]["spots"][0]["id"]=p["game"]["spots"][1]["id"]
+        with self.assertRaises(ValueError):
+            paint.compile_plan(p)
+
+    def test_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/"小 景"
+            target.mkdir()
+            logic=target/"play.js"
+            logic.write_text('window.addEventListener("watercolor:ready",ev=>ev.detail.light(.75))',encoding="utf-8")
+            atlas=target/"brushes"
+            invoke("paint.py","swatches",atlas)
+            src=EXAMPLES/"wuyi.json"
+            page=target/"成品.html"
+            invoke("paint.py","build",src,page,"--logic",logic,"--study",EXAMPLES/"wuyi.png",
+                   "--surface",atlas/"surface.png","--fauna",atlas/"fauna.png")
+            text=page.read_text(encoding="utf-8")
+            self.assertIn("single-artwork",text[:120])
+            self.assertIn(logic.read_text(encoding="utf-8"),text)
+            self.assertIn('"plate":"data:image/png;base64,',text)
+            logic.write_text("</script>",encoding="utf-8")
+            invoke("paint.py","build",src,page,"--logic",logic,ok=False)
+            invoke("paint.py","draft",EXAMPLES/"ridge.json",page,ok=False)
+            page.write_text("preserve me",encoding="utf-8")
+            invoke("paint.py","sample",1,page,ok=False)
+            self.assertEqual(page.read_text(encoding="utf-8"),"preserve me")
+
+    def test_install_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project=Path(tmp)/"项目 A"
+            project.mkdir()
+            invoke("install.py","--project",project,"--client","all")
+            invoke("install.py","--project",project,"--client","all","--check")
+            for entry in [".agents",".claude"]:
+                self.assertTrue((project/entry/"skills"/"watercolor-worlds"/"SKILL.md").exists())
+            target=project/".agents"/"skills"/"watercolor-worlds"/"SKILL.md"
+            target.write_text("local change",encoding="utf-8")
+            invoke("install.py","--project",project,"--client","codex",ok=False)
+            self.assertEqual(target.read_text(encoding="utf-8"),"local change")
+
 
 if __name__=="__main__":
-    main()
+    unittest.main(verbosity=2)

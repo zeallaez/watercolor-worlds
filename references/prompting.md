@@ -1,6 +1,46 @@
-# 和 AI 一起做一幅会动的水彩
+# 把意境说成可画、可验证的任务
 
-## 第一句话，从你看见的地方说起
+一句话足够开始。AI 负责填入余下的空间关系、笔触、程序和测试。用户若已经指定构图、题材或玩法，就围绕这些决定变化。
+
+## 入口一 · 文字
+
+> 雨刚停，海岬的灯塔还没亮。潮头离第一块台阶只剩半步，背面有一条通向小屋的路。
+
+先想三种构图。低岸衬高塔、两座屋夹住水口、长堤带出一段远水。挑一种带有清楚负形与次景的布局。选择 `style`，给 `brief` 和 `art` 写清楚六种处理。`paint.py prompt` 把这些话与四支笔的试色拼到一起。让绘画模型只画水彩。看画后用 `paint.py model` 把问题转为重心、支撑、遮挡和回看机位。细化的数据由宿主 AI 编写。
+
+### 真实起稿文字 · 海岬
+
+```text
+Please create ONE beautiful, original, finished traditional transparent watercolor miniature vignette. Horizontal paper, landscape 3:2. It is an observed and inhabited small headland after the rain, on generous blank warm natural cotton watercolor paper. The whole tiny scene, like a finely designed bonsai, can be taken in with one glance; it is NOT shown in a planter. No border, no lettering, absolutely no horizon or sky painting. No surrounding icons. All brush strokes stop or fade naturally into the raw white paper well within the edges. A slightly elevated oblique view looking down about 20 degrees, compatible with an orthographic tabletop study. The one tall elegant focal point up and to the LEFT of centre is a weathered tapered ivory white round lighthouse on the headland. Just one slim black handrail around its little lantern gallery, a red oxide conical cap, one small dark doorway, tiny high windows. A low adjoining white keeper cottage with a muted clay red gable roof peeks out at its right rear. The ground is a sloping group of finely fractured squat layered umber and violet slate rocks with small islands of silvery sage grasses and seed heads, a broken stone footpath bending toward the door. A few low dark bedrock teeth lead down diagonally to the right into a large quiet jade, blue turquoise and green tidal pool that opens toward the foreground right, with a few angular glints of white paper on the tide ripples, extremely subtle reflections. Two tiny distant common gulls on the right, with quite different wing postures. Spare, distinct silhouette, one large shape, a small reply and one unbroken open breathing space. No people. No boats. No mountains in the distance. Genuine hand work with restrained calligraphic broken drybrush at the cap, sunlit edge, fine shadows and selective textured foreground. Interweave gentle fused wet-in-wet lost edges with tiny watercolor tide lines, finely granulated cobalt in the shadows. The key is the colour of the sunlight and the shadows. Warm side sunlight from the upper left strikes warm white limewash, the connected shadow on this same tower turns cool cornflower blue and lavender high up where it faces sky, warmer sienna at the foot over grass, a delicate reflected turquoise low on the seaward side. Rich colored but absolutely unified shadow values on the rocks. Soft shadows melt into wet paper in places, preserve connected shapes. Luminous and natural. No solid filled cartoon shapes or black outline everywhere. No harsh postcard contrast, no modern digital lighting effect, no 3d low poly, no neon, no splattered confetti. This is a hand-painted watercolor by an exceptionally observant plein air watercolorist, on raw white paper.
+```
+
+对照 [潮来以前的三维配方](../assets/painting/examples/cape.json)。塔筒与灯室分别建立，栏杆有空隙，屋顶有背坡，石径要沿坡落地。转过去，屋后和灯室都能看见。画中一小团亮色，在空间中可能要用多层结构才立得住。
+
+## 入口二 · 照片与混合输入
+
+看过照片就把观察压成三句话。比如「俯看两个相套的椭圆，勺斜向右后。保留杯、碟、匙。人刚离开，屋里还很安静。」删掉原有颜色、灯位、镜头与纹理信息。若用户要雨后或暮光，在创作要求里重新决定这些关系。先画独立水彩，再从新稿提取空间。`brief` 只准出现 `composition / elements / mood`，人工同样要核对语义，模式检查无法辨认藏在自然语言里的取色指令。
+
+### 真实起稿文字 · 杯碟
+
+```text
+Create ONE original, finished, finely observed transparent watercolor painting on warm natural cotton paper. It will be used as the watercolor design plate for a small, tangible three-dimensional still life. Landscape 3:2 sheet. No letters, lettering, text, watermark, borders, panel layout or photograph.
+
+Story and composition: a moment of quiet after someone has set down a warm coffee. One cup seen from an elevated three-quarter viewpoint, paired with its single elliptical saucer slightly left of center. Its curved handle opens towards the left foreground. A single slender antique spoon lies diagonally on the saucer at the right of the cup, pointing rear right. The shapes overlap, with a clear pocket of negative space between the cup wall and its handle. A small puddle of shadow under the saucer. Only a wisp of steam. This small group should be fully contained within the central 72% width, with the rest completely unpainted paper. Nothing else on the table, no isolated interior setting or scenic background.
+
+The color world has been invented afresh: a pale ivory celadon cup and shallow matching saucer, a single delicate broken, hand-painted horizontal band of deep duck-egg blue just below the rim. The glaze pools in layers of mist-green and pearl with slivers of paper white. A small amount of rich burnt umber coffee, with one broken sunlit amber crescent. Tarnished silver spoon, a glint of blue reflected shadow on the bowl. Airy gray violet cast shadows wash diagonally across a few broken horizontal strokes of old golden ochre tabletop that dissolve completely into paper towards the edges. Group the painting first into 3 large wet-in-wet values, a cool transparent shared shadow, an airy middle wash and milky untouched paper. Then enrich the focal rim sparingly with precise dry brush and a wet tide line, lost and found edges, restrained granulation and soft gradients. One side of the saucer disappears into paper, leaving its complete form easy to imagine. Concentrate detail, no mechanical outlines, no all-over speckle, no posterized vector shapes, no uniform black contour, no shiny CG plastic, no digital bloom. A poetic small work by a skilled plein-air still life watercolorist.
+```
+
+看 [瓷上微温的配方](../assets/painting/examples/cup.json)。杯壁内外转折、杯耳、杯中液体、浅碟和勺是独立的体积。银勺的高光随光重新生成。普通照片没有进入着色器和配方。
+
+## 入口三 · 水彩原画
+
+> 保留我的水彩画中左重右轻的关系。竹筏不要抢眼。绕过红崖才发现后方有水道。让水面短暂遮住小鱼，约一秒后再出现。
+
+读 [水彩示例](../assets/painting/examples/wuyi.png) 后，先看三大明度，沿崖线推测几种合理的剖面。背面按水系和岩脉补足，说明推断。成品中允许附上这张画，供观者比较。
+
+## 入口四 · 局部纠偏
+
+### 从你看见的地方说起
 
 看到一张不满意的画面，先说手指落在哪里，再问「我要转一下物体、换一下光，还是停在原地看纹理，才能弄清楚原因？」懂一点图形学，最有用的地方是能替 AI 选出这样一个小实验。
 
@@ -12,7 +52,7 @@
 
 > 停在同一帧，绕到正侧面。把眼睑最高处和眼窝中心标给我看，告诉我哪个更靠外。
 
-这两句分工不同。第一句让它定位需要改变的量，第二句让你能判断改动有没有用。现在的原景 17 直接打开 `#ref-17-eyes`。让有执行能力的助手对照 `assets/engine/yungang.js`，在副本上查看局部采样和光照。这里做的是照片观察基础上的小品，不能据此给出文物的真实深度。
+要核实佛像眼睛的轮廓，用 `sample 17` 导出，侧看眼睑与眉弓。只想换动物的颜料时，先固定时间，保留骨架和姿态。
 
 ## 这些话为什么有用
 
@@ -39,7 +79,7 @@
 | 手指拖动时石头黏在地里 | 屏幕到世界的反投影、抓取高度、释放状态 | 看影子分离，再从侧面看落地 |
 | 草穿过石面 | 着地点、障碍物高度、散点时机 | 显示根点与碰撞高度，改完看背面 |
 
-同样的问题放在不同框架里，叫法可能不同。这个包是原生 WebGL 2。`assets/viewer/viewer.js` 处理界面、时间和相机，`assets/engine/studio.js` 提交绘制，`paint.js`、`fauna.js` 放着色器。已有 Three.js、Unity 或其他工程时，让助手先指出相应的节点、变换、更新和材质入口。优先在原工程里做最小修改。换工具不会自动解决坐标选错的问题。
+同样的问题放在不同框架里，叫法可能不同。这个包是原生 WebGL 2。`assets/painting/player.js` 处理界面、时间和相机，`assets/engine/studio.js` 提交绘制，`paint.js`、`fauna.js` 放着色器。已有 Three.js、Unity 或其他工程时，让助手先指出相应的节点、变换、更新和材质入口。优先在原工程里做最小修改。换工具不会自动解决坐标选错的问题。
 
 ## 一段可以重复用的提示词
 
@@ -53,274 +93,10 @@
 再从 [另一个方向] 检查。交付可打开的文件、改前改后和未验证项。
 ```
 
-场景题材换成当代生活时，可把石头换成窗台上的陶杯，把背光叶团换成窗帘投影。做园林导览时，先问「穿过漏窗，在第几步第一次看见水面」。做自然课时，先选一个行为，比如喙碰树皮的瞬间响一声。主体、行为和判断方法会跟着换，坐标与遮挡的判断依旧有用。
+场景题材换成当代生活时，可把石头换成窗台上的陶杯，把背光叶团换成窗帘投影。做园林导览时，先问「穿过漏窗，在第几步第一次看见水面」。做自然课时，先选一个行为，比如喙碰树皮的瞬间停一下。主体、行为和判断方法会跟着换，坐标与遮挡的判断依旧有用。
 
-## 26 个分镜练习
+## 入口五 · 仙境与游戏
 
-下面对应《与 AI 共创水彩世界》的讲解顺序。可以只挑一个练习做。每条引文都可以直接发给有相应工具的 AI，练习中要求额外的调试图时，让它在项目副本中临时生成。每条最后附有回看要点和代码入口，部分是概念名称。普通网页聊天可改用 [JSON 协作流程](chat.md)。
+> 山脊上的一枚小铃，换一个角度才知道下面有水。山有中空的洞室，正面看不见莲花。先让人注意铃，再用洞口的一小片反光引导视线。点开花以后，莲叶背面和近处石壁各接一点暖光。侧身看，石壁仍能挡住洞底。
 
-### 01　这一个弯
-
-> 九寨沟这根水下倒木，分叉拐得太急。请先给我看一版只有枝条中线的图。用原机位，先别加树皮细节。
-
-“细”可以指半径，也可以指纹理。把注意力放在中线上，两种解释都能先排除。
-
-**回看**　把中线单独盖在旧稿上。弯折的位置应该与截图里圈的地方重合。
-
-**线索**　waterwind.js · submergedTimber
-
-### 02　把问题指给它看
-
-> 图里我圈了一个弯。树根位置、红叶、水色都保留。只让这个分杈慢慢转向。用原视角和顶视各拍一次，给我对照。
-
-一张图会把深度压扁。侧看顺了，俯视还有可能折回去。两个方向一起看，能识别这种偶然。
-
-**回看**　记下原来的相机中心、角度和缩放。复拍时连时间也保持一致。
-
-**线索**　studio.js · cameraAxes
-
-### 03　为什么要这样说
-
-> 先用两句话复述你看到了什么。列出保留项、改动项和验证办法。能打开网页就实际旋转，再交同机位对比图。没运行的部分单独说。
-
-模型会结合可见的上下文推断意图。给它一个能观察的结果，既能减少猜测，也方便下一轮用失败画面纠偏。
-
-**回看**　确认 AI 能接收图像、读写文件、运行浏览器中的哪些步骤。没工具时让它交参数或补丁，留出真正的验收步骤。
-
-**线索**　观察 → 约束 → 实现 → 复拍
-
-### 04　从实景里挑一件事
-
-> 查九寨沟五花海的倒木和湖水，找一个近看才发现的小动作。附可靠来源，分开写你看到了什么、推断了什么、想象了什么。
-
-先选“一条鱼沿倒木游过”这件小事，画面里的颜色、留白和镜头才有取舍。景区资料能支持生境，鱼的位置由创作决定。
-
-**回看**　缩小构图。先读到木头的斜线，再找到鱼。小鱼的尺寸别抢过树干。
-
-**线索**　取材 · 地貌、光色、生境、动作
-
-### 05　给画面留一条路
-
-> 小幅透明水彩，从斜上方看一角湖岸。左岸红枫压住画面，象牙色倒木斜入蓝绿色深水。让右下方静下来，只在近水处留几尾小鱼。湿边接色，保留纸白。
-
-机位、大小关系、负空间和笔触各管一件事。先给画面一条可读的路线，风格词才能落到合适的位置。
-
-**回看**　把稿缩到手心大小。若只能看见满纸碎色，先合并树冠明暗，减少水上的闪光。
-
-**线索**　试稿 → 轮廓 → 视线 → 留白
-
-### 06　会转的画
-
-> 请先读现有项目。按画稿搭低细节版本，树、岸、水各自有真实位置。拖拽能转到背后，切换黄昏能看到投影换方向。先交正面和背面。
-
-图像模型负责画面试探。编程助手需要知道相机能到哪里，哪些物体能动，哪些关系必须一直成立。
-
-**回看**　转半圈，看树根有没有踩实。固定机位切光时，岸线和树的位置应该不动。
-
-**线索**　WebGL 2 · 场景、相机、光源
-
-### 07　一帧是怎么画出来的
-
-> 先让鱼停在原地，只摆尾。然后固定相机，让整条鱼游动。最后暂停鱼，只绕着它转。三个动作各演示一次。
-
-从尾尖到屏幕，要经过局部形变、整鱼的位置和朝向、相机、投影。把谁动谁停讲清楚，AI 才能定位到对应变换。
-
-**回看**　单独转相机时，鱼和树根的世界距离不变。只摆尾时，鱼身中心不能跟着平移。
-
-**线索**　局部点 → 模型变换 → 观察与投影
-
-### 08　一句话怎样变成画面
-
-> 读项目后，告诉我谁更新游动，谁给鱼上色。让银光沿侧腹闪过。先固定鱼身只换光，再关掉闪光看游动。保持现有框架。
-
-JavaScript 更新状态，顶点着色器把鱼尾弯到这一帧的位置，片元着色器根据表面朝向和视线算色。别把三件事都塞到同一个函数。
-
-**回看**　请助手指出当前项目中的文件和函数，再对照画面验证。换框架时先找职责相同的入口。
-
-**线索**　habitat.js · update  /  paint.js · GLSL
-
-### 09　先让它给你看证据
-
-> 鱼看不见了。请固定同一时刻和相机，拍原图、关水、再隐藏倒木三帧。每次只改一个条件。判断原因后把临时开关还原。
-
-遮挡和水的透射都能降低可见度。只有把同一帧的变量分开，结果才有解释力。
-
-**回看**　若只关水就清楚，查透射。若藏掉木头才出现，优先调整机位或游线。两项都无效时继续查鱼的位置。
-
-**线索**　studio.js · 绘制次序与遮挡
-
-### 10　切开看水深
-
-> 沿穿过岸和深水的直线取一排真实地形高度。画出水位和湖床，再叠一层表示透射的颜色。让剖面跟着切线移动。
-
-剖面回答空间关系。透明度背后还有厚度。简化时可让透过来的光随路径长度指数衰减，各颜色通道衰减量可不同。
-
-**回看**　岸与水相交处深度应接近零。剖面移动时，水位保持一致，湖底随地形变化。
-
-**线索**　透射率 T = exp(−吸收系数 × 光程)
-
-### 11　把弯分给几段
-
-> 用几个控制点决定枝条走向，用开放样条平滑过渡。沿曲线排截面，让相邻截面的朝向平稳传递。末梢半径单独可调。给我看中线、截面和实体。
-
-先决定大方向和粗细，再连表面。让上一圈的横轴沿下一段切线平稳延续，可以减少突然翻面的扭结。
-
-**回看**　只动末端半径，看根部和各分杈是否仍然固定。再看俯视图里有没有交叉或倒折。
-
-**线索**　waterwind.js · submergedTimber
-
-### 12　沿着木纹生长
-
-> 钙华看着像一排粘上去的石子。沿现有树干的截面网格取点，做几段顺着纹路的薄层。中心略厚，边缘渐薄，露出底下的木色。
-
-让覆盖层和木头共用同一张表面。四角之间插值找到落点，沿法线轻轻抬高，分叉转向时就不容易浮空。
-
-**回看**　从树梢朝树根看。检查薄层有无断开、悬浮、闪烁，木头原来的轮廓是否还在。
-
-**线索**　截面索引 + 环向位置 → 双线性插值
-
-### 13　一笔里有什么
-
-> 把一枚枫叶单独画在白纸上。从叶柄上端向外挑七笔，中央长，两边收短。用笔压控制宽窄，叶缘留几处断口。让我能分别调角度、长度和水量。
-
-一笔的轨迹、压下去的宽度、颜料多少、边缘含水各有作用。拆开以后，能只改形状而保留色感。
-
-**回看**　先看黑白笔尖轮廓，再试浅深各一笔。把水量拉高，锯齿可以软，叶柄要认得出来。
-
-**线索**　nibs.js · 笔形  /  palettes.js · 笔压
-
-### 14　先画薄，再画深
-
-> 先画一张石面水彩纹理。固定随机种子。底层宽而薄，第二层换角度压深局部，最后用干笔露一点纸白。导出三张逐层累加的结果。
-
-层次来自不同尺度和覆盖。固定种子后才能判断究竟是哪一遍让画面变花。累加截帧还可以快速验证叠色。
-
-**回看**　将纹理重复铺成四格，检查四周接缝。缩小时大明暗要留下，细笔可以退掉。
-
-**线索**　palettes.js · renderBrush  /  wash.js · paperPigment
-
-### 15　让颜料绕过石角
-
-> 同一张水彩从三个方向投到石面，按局部法线分配权重。先用三种纯色表示贡献比例，再换回颜料。石头转动时不要滑纹。
-
-三平面投射适合形状不规则的石头。把三组权重归一化，转角处才不会突然变亮或发黑。
-
-**回看**　三个分量的和要接近一。绕石一圈看接缝，拾起石头再检查局部纹理。
-
-**线索**　paint.js · 三平面投射与混合权重
-
-### 16　一枚会转的印记
-
-> 在石头上盖一枚红叶印。把盖印的方向和落点记录在石头的局部坐标里。拿起来碰另一块石头，滚动后从背面找回同一笔。
-
-模型里的点经过旋转和平移才到世界空间。把印记保存在物体自己的坐标里，它就能和表面共用这套变换。
-
-**回看**　先绕相机，再让石头自己滚。只转相机看不出世界坐标固定导致的滑纹。
-
-**线索**　viewer.js · imprint  /  brush.js · rotateVector
-
-### 17　轮廓还是凹凸
-
-> 先给一张剪影。大形不对就改截面参数。轮廓已经合适时，用可平铺的高度场算局部法线，转动日光看坑边。保持原来的顶点。
-
-模型决定边界。法线贴图改变参与明暗计算的朝向。可以用相邻采样的高度差估计斜率，细纹无需全靠增加三角形。
-
-**回看**　同机位叠合剪影。局部亮暗应随光变，剪影和碰撞范围不能被纹理撑大。
-
-**线索**　brush.js · createNormalTexture
-
-### 18　先看一团，再看一片
-
-> 保留枝条和叶片位置。先按成团的树冠归纳明暗，迎光面只提几处亮边。远处叶子融成偏紫的浅灰。绕到背面以后，让新的近景重新清楚。
-
-在空间里估计叶团密度与外向。对光决定明暗，对相机的相对深度决定细节。二者分开，转镜头时光源不会跟着跑。
-
-**回看**　停住风，只转镜头。虚实应连续换位，叶团整体受光方向保持稳定。
-
-**线索**　foliageFocus · 相机相对深度与树冠密度
-
-### 19　只动颜色，不动姿势
-
-> 这只鸟的姿势很好。请锁定骨架、机位和时间，先画四块透明试色。胸羽薄罩赭黄，肩羽几处湿接，眼睛、嘴尖和抓枝的脚保留清晰边。
-
-同姿势能把改动限制在上色和边缘。先把大色块连起来，再将细节留给识别物种和动作的部位。
-
-**回看**　覆盖原版核对喙尖、眼睛、脚趾和翅膀外形。缩小后仍应先看到那一点眼神。
-
-**线索**　fauna.js · chargeAnimal
-
-### 20　水痕怎么跟着动
-
-> 固定光源，让它转头和低头。颜色取自每个部位自己的表面位置。另画一张湿边图，标出可以洇开的羽毛和要保护的眼、喙、趾。
-
-色块先固定在模型上，再在屏幕里做一小圈湿边。检查深度和保护区域，就能减少羽毛颜色串到树枝、鱼或眼珠上。
-
-**回看**　逐帧看喙尖、眼睛和翅边。换成白鹭，再看最亮的白有没有被灰色铺满。
-
-**线索**　fauna.js · animalEdgeFragment
-
-### 21　让水有远近
-
-> 给我四个逐层累加的水面。长波缓缓起伏，再添一道斜波，短纹打散树影，最后只在少数位置添细闪。把镜头从俯视降到贴近水面。
-
-不同波长、方向和速度能打散机械重复。水面朝向影响折射偏移与反射强度。低角度多读到倒影，俯视多读到水下。
-
-**回看**　四次都用同一时刻，逐层比较。静水处要保留倒影的大形，潜在水下的小鱼仍可发现。
-
-**线索**　paint.js · 水面法线、透射与菲涅耳反射
-
-### 22　让鱼安全地游过去
-
-> 沿鱼的身体取六个点，左右也留出摆尾余量。前方出现倒木时，提前换深度或绕开。给正常和受惊两条游线分别做一次检查。
-
-鱼的中心过得去，尾尖未必过得去。用覆盖身体的采样带读障碍高度，比只查一个中心点更能发现擦碰。
-
-**回看**　用与游动代码不同的采样位置复查。记录最小间隙和相邻帧位移，还要看鱼有没有突然跃出水面。
-
-**线索**　wildlife.js · minnow  /  habitat.js · 避障高度
-
-### 23　把动作写进提示词
-
-> 按住小石头，先提离地面。松手后让它落下、碰撞、滚动。压过草时露出泥土。放到原来是白纸的地方，显出一点地面。再拿走，地面还留着。
-
-把输入、物理和落地痕迹分开。手控制水平目标，松手后重力和接触决定石头怎么走，落点另记一枚印记控制草与土。
-
-**回看**　先撞石，再压草，再落到纸外，最后移开。取几处固定地形顶点，前后高度应一致。
-
-**线索**　play.js · pickupStone → dropStone → updateStones
-
-### 24　把问题还给 AI
-
-> 我转到黄昏，石头上这道亮边怎么还在？给出两个可能原因，设计能分辨它们的对照。不要一起改。先告诉我每张图能排除什么。
-
-这里特意画了一笔白来演示排查。中性色受光时白线消失，单看颜料时白线还在，就该回去看颜色从哪里来。
-
-**回看**　一次只改一个变量。试验结束还原临时视图。让助手附上同镜头的两张图，并说明结论还依赖哪些条件。
-
-**线索**　着色分解 · 基础色与光照
-
-### 25　把方法带走
-
-> 用山河入纸打开武夷山样例。山崖、竹筏和机位都保留。把筏子往溪流深处挪一点，给前景多留点水。改前改后各留一份，再从背后检查。
-
-样例里竹筏的位置由 props 数组第一项的 at 控制。影片只把 [0.836, 0.103] 改为 [1.149, -0.36]，让一处改动的结果看得清楚。
-
-**回看**　转一圈，看四角和筏底，检查没有触岸。还原原参数，前景应该回到原来的样子。
-
-**线索**　scene.json · props[0].at
-
-### 26　下一张画留给你
-
-> 用我有权使用的旧照片，从桥洞看水面。再试一种玩法，让人轻点树干听啄木鸟。也可以让孩子搬开一块石头，给滩上的小蟹让出回家的路。
-
-让一次动作带来一个看得见、听得到的回应。这套办法还可以用于地方记忆、自然课、博物馆导览、季节贺卡和轻解谜游戏。
-
-**回看**　工坊里试绍兴、大兴安岭和东寨港的「生灵」。检查声音是否和触树对齐，石头还挡路时小蟹是否会等。
-
-**线索**　outings.js · bridge / listen / crossing
-
-## 怎么交给下一个人
-
-把本轮的判断写进 `notes.md`。记录输入来源、种子、参数差异、两个镜头、实际测试和还没解决的问题。交给下一个助手时，先让它复现旧机位。模型换了、软件换了，这份证据还能继续用。
-
-继续看 [取材与选稿](art.md)、[参数约定](recipe.md)、[着色和建模](engine.md)、[自动取景](qa.md)。
+先看 [构图](composition.md) 与 [游戏接口](games.md)。把体验写成触发条件、当前可见物、反馈、恢复状态四项，再决定用配方还是本地脚本。

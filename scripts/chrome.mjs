@@ -90,7 +90,7 @@ export async function openBrowser(path,width,height,given){
     for(;;){
       const state=await evaluate("document.body?.dataset?.state");
       if(state==="ready")break;
-      if(state==="failed")throw Error(await evaluate('document.querySelector("#error p").textContent'));
+      if(state==="failed"||state==="error")throw Error(await evaluate('document.querySelector("#error p, #error").textContent'));
       if(Date.now()>until||issues.length)throw Error("页面启动失败 "+issues.join(" | "));
       await later(100);
     }
