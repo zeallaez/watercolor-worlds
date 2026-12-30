@@ -18,14 +18,18 @@ CLIENTS={"antigravity":".agents","codex":".agents","claude":".claude","kimi":".a
 
 def members(folder):
     found={}
-    for p in sorted(folder.rglob("*")):
-        rel=p.relative_to(folder)
-        if any(part in ("__pycache__",".DS_Store") for part in rel.parts):
-            continue
-        if p.is_symlink():
-            raise ValueError("请使用完整技能文件夹，发现符号链接 "+str(rel))
-        if p.is_file():
-            found[rel.as_posix()]=p
+    ignored={".git",".github","__pycache__",".DS_Store",".gitignore",".gitattributes","node_modules"}
+    for current,dirs,files in os.walk(folder):
+        dirs[:]=sorted(d for d in dirs if d not in ignored)
+        for name in dirs+sorted(files):
+            if name in ignored:
+                continue
+            p=Path(current)/name
+            rel=p.relative_to(folder)
+            if p.is_symlink():
+                raise ValueError("请使用完整技能文件夹，发现符号链接 "+str(rel))
+            if p.is_file():
+                found[rel.as_posix()]=p
     return found
 
 def digest(files):
@@ -52,7 +56,7 @@ def run(args):
     print("Manifest",check_integrity())
     files=members(ROOT)
     expected=digest(files)
-    if ROOT.name!=SLUG or "SKILL.md" not in expected or "scripts/world.py" not in expected:
+    if "SKILL.md" not in expected or "scripts/world.py" not in expected:
         raise ValueError("请保留压缩包中的 "+SLUG+" 文件夹名及完整内容。")
     if "assets/SHA256SUMS" in expected:
         named={row.split("  ",1)[1] for row in (ROOT/"assets"/"SHA256SUMS").read_text("utf8").splitlines()}
