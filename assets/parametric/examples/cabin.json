@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "松脂与炉火",
+  "region": "阿拉斯加 · 猎人小屋",
+  "seed": 321791,
+  "story": "炉子烘着一摞干柴，格子毯垂到铺沿。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "NPS · Caribou Creek Cabin",
+      "url": "https://home.nps.gov/wrst/planyourvisit/caribou-creek-cabin.htm",
+      "use": "林间宿营屋的炉具、铺位和基本陈设。"
+    }
+  ],
+  "study": {
+    "intent": "先定两张铺的长度，桌前留出路。圆木隔行出头，炉管穿过屋坡。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。炉子烘着一摞干柴，格子毯垂到铺沿。",
+    "avoid": "床铺和炉膛相对，别用雪块堆出木屋。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 32,
+    "pitch": 24,
+    "span": 3.64,
+    "target": [
+      0,
+      1.438,
+      0
+    ],
+    "zoom": 1.154
+  },
+  "light": {
+    "day": [
+      0.716,
+      0.706,
+      0.802
+    ],
+    "dusk": [
+      0.833,
+      0.425,
+      0.48
+    ],
+    "start": 0.093
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "97603c",
+        "cca16c",
+        "963a2b"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "97603c",
+        "cca16c",
+        "963a2b"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "97603c",
+        "cca16c",
+        "963a2b"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "97603c",
+        "cca16c",
+        "963a2b"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "cabin",
+    "frame": "97603c",
+    "surface": "cca16c",
+    "accent": "963a2b",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 12,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

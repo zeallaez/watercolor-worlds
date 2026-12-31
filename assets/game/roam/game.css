@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+:root{--ink:#3b4138;--brown:#7a5133;--leaf:#335f53;--red:#a3422e;--rule:#a0865c5c;--paper:#faf5e9ed;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;font-family:"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#f7f2e6}
+body,main,#scene,#plain{margin:0;width:100%;height:100%;position:absolute;inset:0;overflow:hidden}
+canvas,main,button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}#scene,#plain{cursor:grab}#scene:active,#plain:active{cursor:grabbing}
+button{padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font:inherit;font-size:14px;letter-spacing:.056em;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #476c60;outline-offset:3px}
+button[aria-pressed=true],button#pass,button#change{background:#346252;color:#f9f6ea;border-color:transparent}
+@media(hover:hover){button:hover{box-shadow:0 2px 16px #53370a15;background:#fffaf1;border-color:#976641}button[aria-pressed=true]:hover,button#pass:hover,button#change:hover{background:#1c493e}}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;left:max(26px,env(safe-area-inset-left));right:max(26px,env(safe-area-inset-right));pointer-events:none}
+header{top:max(24px,env(safe-area-inset-top));align-items:flex-start}footer{bottom:max(24px,env(safe-area-inset-bottom))}
+.name,nav,#tools,.foot,.cap{display:flex;align-items:center;gap:8px}
+.name,nav,#tools,footer button{pointer-events:auto}
+.name{gap:12px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:700}h1{font-size:clamp(24px,3vw,38px);letter-spacing:.146em;line-height:1.21}#region{font-size:12px;color:#725235;letter-spacing:.148em;margin:0 0 4px 1px}
+#goList{display:flex;justify-content:center;align-items:center;border:2px solid var(--red);outline:1px solid #fff2d9;outline-offset:-4px;color:#fff8e5;background:var(--red);padding:0;width:49px;height:60px;flex-direction:column;font:23px Georgia,serif}#goList i{font:normal 15px Georgia;line-height:.88;transform:rotate(90deg)}
+#itinerary{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 12px 7px 9px}
+.seal{display:grid;place-items:center;width:33px;height:35px;color:#91402b;font:23px var(--serif);border:1px solid #994732;border-radius:3px}
+#tally{display:block;font-size:12px;white-space:nowrap;color:#75553b;letter-spacing:.09em}
+#progress{display:flex;gap:4px;margin:6px 2px 3px}
+#progress i{height:7px;width:7px;border:1px solid #b8956b;transform:rotate(45deg);border-radius:1px}
+#progress i.on{background:#aa4c2b;border-color:#aa4c2b}
+#hint,#floor{color:#785b42;font-size:13px;text-shadow:0 0 3px #fff,0 0 7px #fff8f1;background:#fbf3e6c9;border-radius:7px;padding:6px 10px;letter-spacing:.06em}
+#floor{font-size:12px;margin-top:3px;white-space:nowrap}
+#atlasMini{position:absolute;right:23px;top:84px;display:grid;justify-items:center}
+#miniButton{position:relative;clip-path:circle();width:118px;height:118px;border-radius:50%;padding:0}
+#mini{display:block;width:100%;height:100%;border-radius:inherit}
+#callout,#pass{max-width:min(80vw,420px);left:50%;transform:translateX(-50%);position:absolute;padding:9px 17px;font-size:14px;line-height:1.5;letter-spacing:.05em;text-align:center;box-shadow:0 3px 16px #433b2013;border-radius:6px}
+#callout{top:max(88px,13%);background:var(--paper);border:1px solid var(--rule);pointer-events:none}
+#pass{bottom:max(95px,14%)}
+#cover,#error{position:absolute;inset:0;display:grid;gap:12px;place-content:center;justify-items:center;background:#f8f2e4ee;font:16px var(--serif);letter-spacing:.13em;padding:18px}
+#cover i{font:32px var(--serif);color:var(--red);border:2px solid var(--red);border-radius:5px;padding:5px 8px}#error{color:#933526;overflow:auto}
+#touchpad{display:none;position:absolute;width:113px;height:113px;border-radius:50%;background:#fcf4e3ad;left:23px;bottom:max(95px,calc(75px + env(safe-area-inset-bottom)));border:1px solid #8066456b;touch-action:none}
+#touchpad span,#touchpad i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80%;height:80%;border-radius:50%;border:1px dashed #796d544d}
+#touchpad i{width:39%;height:39%;background:#325f50d9;border:2px solid #fdf3dfed;box-shadow:1px 1px 3px #463b2e35}
+#portSign{position:absolute;display:grid;place-items:center;pointer-events:none;transform:translate(-50%,-100%);border-radius:50%;background:#fffaf1b8;width:19px;height:19px;box-shadow:0 2px 5px #40301e38}
+#portSign i{display:block;width:8px;height:8px;transform:rotate(45deg);background:#a33e25}
+dialog{background:#fbf5e9;border:1px solid var(--rule);border-radius:11px;color:var(--ink);width:min(92vw,555px);max-height:88dvh;box-shadow:0 25px 100px #35231222;padding:23px 24px;overscroll-behavior:contain}
+dialog::backdrop{background:#41342032;backdrop-filter:blur(3px)}
+.cap{justify-content:space-between;margin-bottom:13px}.cap h2{font-size:22px;letter-spacing:.084em}
+dialog p,dt,dd{font-size:14px;line-height:1.8}
+dialog p{color:#73634f}dt{color:var(--red);float:left}dd{margin:0 0 13px 56px}
+#stops,#spotList{display:grid;gap:9px;margin:16px 0}
+#stops{grid-template-columns:1fr 1fr}
+#stops button,#spotList button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;line-height:1.54;background:#fdf8ed}
+#stops i,#spotList i{font-size:15px;color:var(--red);font-family:Georgia,var(--serif);font-style:normal}
+#stops strong,#spotList strong{display:block;font:600 17px var(--serif);letter-spacing:.086em}
+#stops small,#spotList small{display:block;font-size:11px;margin-top:4px;color:#796b55}
+#stops [aria-current=true],#spotList [data-visited=true]{background:#efead6;border-color:#77917e}
+#spotList [data-visited=true] i{color:#1e6c50}
+.foot{justify-content:space-between}.foot button:first-child{color:var(--red)}
+@media(pointer:coarse),(max-width:850px){#touchpad{display:block}#hint{display:none}header,footer{left:15px;right:15px}#miniButton{width:93px;height:93px}#atlasMini{right:15px;top:76px}}
+@media(max-width:650px){
+ header,footer{left:12px;right:12px;gap:6px}header{top:max(13px,env(safe-area-inset-top))}footer{bottom:max(12px,env(safe-area-inset-bottom))}
+ .name{gap:8px}h1{font-size:22px}#region{font-size:10px;white-space:nowrap;letter-spacing:.018em}#goList{height:44px;width:34px;font-size:15px}
+ nav,#tools{gap:4px;flex-wrap:wrap;justify-content:flex-end}
+ nav button,#tools button{font-size:12px;letter-spacing:0;padding:8px 9px}
+ nav{max-width:228px}#help{padding:8px 9px}
+ #stops button,#spotList button{padding:9px;gap:8px}#stops strong{font-size:15px}#stops small{font-size:10px}
+ #atlasMini{right:13px;top:max(78px,calc(62px + env(safe-area-inset-top)))}#miniButton{width:83px;height:83px}#floor{font-size:11px}
+ #callout{top:96px;max-width:55%;left:41%;font-size:12px;padding:6px 10px}
+ #touchpad{left:14px;width:98px;height:98px}
+ #itinerary{padding:6px 7px;gap:7px}.seal{width:28px;height:31px;font-size:20px}#tally{font-size:11px}#pass{bottom:max(96px,13%);font-size:13px}
+ dialog{padding:17px}#stops{gap:6px}
+}
+@media(max-width:421px){nav{max-width:170px}nav button{font-size:12px;padding:7px 9px}#atlasMini{top:max(98px,calc(82px + env(safe-area-inset-top)))}#miniButton{width:74px;height:74px}#help{padding:7px 11px}#tools button{padding:7px 8px}h1{font-size:20px}#goList{height:40px;width:31px}}
+@media(max-width:364px){nav{max-width:135px}#goList{width:26px;height:37px}nav button,#tools button{font-size:11px;padding:6px 7px}#stops{grid-template-columns:1fr}#help{padding:6px 8px}#touchpad{width:81px;height:81px}#callout{top:76px;left:35%}#pass{left:59%}#miniButton{width:66px;height:66px}h1{font-size:18px}}
+@media(max-height:531px){#hint,#atlasMini{display:none}#touchpad{width:78px;height:78px;bottom:67px;left:19px}header,footer{left:13px;right:13px}header{top:10px}footer{bottom:9px}#callout{top:54px}h1{font-size:19px}#goList{height:34px;width:31px;font-size:14px}#region{display:none}#pass{bottom:60px}nav button,#tools button{padding:6px 9px}}
+/* Keep the title legible when eaves and rock fill the upper left. */
+body[data-zoom="near"] .name{background:var(--paper);border-radius:6px;box-shadow:0 0 0 5px var(--paper),0 3px 28px #482d1020}
+body[data-zoom="near"] .name>div{padding-right:5px}
+@media(max-width:420px){body[data-zoom="near"] .name>div{padding-right:1px}}

@@ -29,6 +29,7 @@ python3 -B scripts/install.py --project "/path/to/project" --client codex --chec
 - 生成网页和校验仅用 Python 3.9+ 标准库。Windows 可用 `py -3` 替换 `python3`。命令示例使用 POSIX shell，相对路径按当前目录解析。
 - 作品用支持 WebGL 2 的现代浏览器打开。无需服务器或 CDN。受限的内嵌预览器可能禁用脚本、文件或 WebGL。请直接在浏览器打开 HTML。
 - 自动取景可选 Node.js 18+ 与 Chrome、Chromium 或 Edge。无需安装 npm 包。使用独立临时配置，`--browser` 可指定可执行文件。无法启动时用现有浏览器人工检查。
+- [参数化造景](parametric.md)的自动选位和生成漫游页面也需要 Node.js 18+。播放已生成的作品时无需 Node.js。
 - 生图服务可选。宿主 AI 负责理解材料并写出构图和三维配方，内置二维笔刷能独立起稿。没有打包大语言模型或图像生成模型。脚本没有外部模型调用或消耗额度的步骤。
 
 ## 保留改动

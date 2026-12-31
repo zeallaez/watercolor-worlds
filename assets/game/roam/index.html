@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- watercolor-worlds:1 -->
+<!-- watercolor-worlds:roam -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>潮灯岛 · 纸上漫游</title>
+<style>@@STYLE@@</style>
+</head>
+<body data-state="loading">
+<main>
+<canvas id="scene" aria-label="水彩漫游，滑动旋转，点地面走过去"></canvas>
+<canvas id="plain" hidden aria-label="平面行走，点地面或方向键移动"></canvas>
+<header>
+<div class="name"><button id="goList" title="换一处" aria-label="打开场景册"><span id="folio">01</span><i>›</i></button><div><p id="region"></p><h1 id="title">潮灯岛</h1></div></div>
+<nav aria-label="画面"><button id="lens" title="F">全景</button><button id="light" title="L">黄昏</button><button id="pigment" aria-pressed="true" title="切换藏色">藏色</button><button id="scheme" title="M" aria-pressed="false">平面</button><button id="help" aria-label="操作说明">?</button></nav>
+</header>
+<div id="atlasMini"><button id="miniButton" title="打开路线簿"><canvas id="mini" width="300" height="300" aria-label="线路小地图"></canvas></button><span id="floor"></span></div>
+<div id="portSign" hidden aria-hidden="true"><i></i></div>
+<div id="callout" hidden role="status"></div>
+<button id="pass" hidden></button>
+<footer>
+ <div id="stroll"><button id="itinerary" title="点击查看路线"><span class="seal">行</span><span><small id="tally">行迹</small><b id="progress"></b></span></button></div>
+ <div id="hint">方向键行走　·　拖动转向　·　点地面前往</div>
+ <div id="tools"><button id="return" title="回到起点，保留收集进度">起点</button><button id="change">换景</button><button id="pause" title="空格">暂停</button></div>
+</footer>
+<div id="touchpad" aria-label="拖动行走" role="application"><span></span><i></i></div>
+<section id="cover"><i>行</i><p>准备纸笔</p></section>
+<article id="error" hidden role="alert"></article>
+</main>
+<dialog id="book"><div class="cap"><h2>去哪里走走</h2><form method="dialog"><button>合上 ×</button></form></div><div id="stops"></div><p>随时换景，返回时会保留这次漫游的位置。</p></dialog>
+<dialog id="marks"><div class="cap"><h2 id="logHead">路线簿</h2><form method="dialog"><button>合上 ×</button></form></div><p id="story"></p><div id="spotList"></div><p>点一个地点，角色会沿着可走的路前往。按方向键可以接手。</p></dialog>
+<dialog id="about"><div class="cap"><h2>行走指南</h2><form method="dialog"><button>合上 ×</button></form></div>
+<p>走近发光的四角星，把每个地点收入路线簿。你可以在同一局里切换平面和水彩，核对人物位置和进度。</p>
+<dl><dt>行走</dt><dd>方向键或 WASD，按住 Shift 快走。也可以点地面或拖动左下角的摇杆。</dd>
+<dt>转向</dt><dd>在空白处拖动，或按 Q、E。滚轮或双指缩放。F 切换全景和跟随。</dd>
+<dt>选路</dt><dd>点左下角的路线簿。灯塔岛要穿过桥下两道拱门，登上右边石梯，再从桥上返回西堡。</dd>
+<dt>换景</dt><dd>点右下「换景」或左上编号。靠近西堡可进屋。用空格暂停，按 M 切换平面。</dd></dl>
+<div class="foot"><button id="restart">清空本景进度</button><button id="save">保存画面</button></div>
+</dialog>
+<script type="application/json" id="gameData">@@GAME@@</script>
+@@SCRIPT@@
+</body>
+</html>

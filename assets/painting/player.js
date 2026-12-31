@@ -2,6 +2,8 @@
 (()=>{
   const $=id=>document.getElementById(id);
   const {scene:recipe,plate:attached}=JSON.parse($("spec").textContent);
+  const proof=recipe.artwork.parametric?InkProof:null;
+  if(proof)proof.configure(recipe.chroma);
   const plate=attached||(recipe.artwork.sketch?.length?
     PaperInk.sheet(recipe.artwork.sketch,recipe.seed).toDataURL("image/png"):null);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,6 +14,9 @@
   const camera=()=>({...w.eye,center:[...w.eye.center],zoom:w.zoom||1,clearPage:true});
   let outline=[],fitted=null;
   function sampleBounds(){
+    // Parameter scenes have authored framing. Movable cutaway walls and
+    // roofs live outside the static bounds used by classic plans.
+    if(proof){outline=[];fitted=null;return;}
     // Keep extreme points per ground cell. Empty paper and loose effects
     // must not defeat the composition when viewed from the opposite shore.
     const grid=new Map();
@@ -262,7 +267,7 @@
       geometry:Object.fromEntries(["land","models","plants","canopy","water"].map((k,i)=>[k,meshes[i].count/3])),
       actors:w.actors.length,fish:w.actors.filter(a=>a.swimSize).map(a=>({p:a.p.slice(),hidden:a.hidden,bottom:w.collision.deck(a.p[0],a.p[2])})),
       stones:w.stones.length,pebbles:w.stones.map(s=>s.position.slice()),marks:w.stamps.length,loops:w.rings.length,
-      growth:w.growth,roots:w.plantStats,lightField:w.lightField,planted:w.plantedRoots,moves:w.moves||[],light:evening,angle:cam.yaw,pitch:cam.pitch,view:copy(framed()),
+      ...(proof?{chroma:proof.state()}:{}),growth:w.growth,roots:w.plantStats,lightField:w.lightField,planted:w.plantedRoots,moves:w.moves||[],light:evening,angle:cam.yaw,pitch:cam.pitch,view:copy(framed()),
       time:w.time,paused,brushes:brushSets[w.id].map(q=>q.name),study:!!plate};
   }
   function sight(){
@@ -300,6 +305,7 @@
   }
   function pose({view="home",yaw=0,pitch=null,zoom=null,dusk=0,time=null,shade=recipe.artwork.shadow?.strength??1,clean=true}={}){
     freeze();onMode(view);document.body.toggleAttribute("data-clean",clean);
+    if(proof&&arguments[0]?.shade!=null)proof.set({enabled:shade>0});
     cam=poseOf(view);cam.yaw+=yaw;w.shadowMix=clamp(shade);
     if(pitch!=null)cam.pitch=pitch;
     if(zoom!=null)cam.zoom=zoom;
@@ -332,10 +338,22 @@
       $("turn").hidden=!turn;
       if(turn){$("turn").textContent=turn.name.slice(0,4);$("turn").title=turn.find;}
       $("detail").hidden=!(recipe.artwork.detail||w.treeStudy||brushViews[w.id]);
-      $("life").hidden=!(w.residents.length||w.propActors.length||w.animal||(recipe.album&&w.focusPoint));
+      $("life").hidden=!(w.archFocus||w.residents.length||w.propActors.length||w.animal||(recipe.album&&w.focusPoint));
       $("life").textContent=recipe.focus.length<=4?recipe.focus:"生灵";
       $("rocks").hidden=!w.stones.length;
       for(const id of ["home","turn","inside","detail","life","rocks"])$(id).onclick=()=>visit(id);
+      function pigment(settings){
+        const status=settings?proof.set(settings):proof.state();
+        $("pigment").textContent={paint:"藏色",base:"原色",split:"对照"}[status.mode];
+        $("pigment").setAttribute("aria-label","当前"+$("pigment").textContent+"，切换藏色显示");
+        if(settings)draw();
+        return status;
+      }
+      if(proof){
+        $("pigment").hidden=false;
+        pigment();
+        $("pigment").onclick=()=>pigment({mode:({paint:"split",split:"base",base:"paint"})[proof.mode]});
+      }
       $("light").onclick=()=>setLight(+!(light>.5));
       $("pause").onclick=()=>setPause(!paused);
       $("save").onclick=()=>{
@@ -349,7 +367,7 @@
         $("close").onclick=()=>$("plate").close();
         $("plate").onclose=()=>{previous=0;frame();};
       }
-      window.watercolor={plate:()=>plate,entries:()=>[{title:recipe.title}],info,sight,variation,world:()=>w,checkGL:()=>gl.getError(),project:p=>axes().project(p),
+      window.watercolor={...(proof?{chroma:pigment}:{}),plate:()=>plate,entries:()=>[{title:recipe.title}],info,sight,variation,world:()=>w,checkGL:()=>gl.getError(),project:p=>axes().project(p),
         shot:(opt,quality=.942)=>pose(opt).toDataURL("image/jpeg",quality),
         print:opt=>pose(opt).toDataURL("image/png"),pose,freeze,resume,
         step:(dt=1/30,motion=true)=>{w.update(dt,motion?1:0);updateStones(w,dt,hand);draw();}};

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "穹顶之下",
+  "region": "蒙古高原 · 毡包",
+  "seed": 413646,
+  "story": "抬头是天窗的圆环，低头是毡毯中央的炉火。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "UNESCO · Traditional craftsmanship of the Mongol Ger",
+      "url": "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mongol-ger-and-its-associated-customs-00872",
+      "use": "可拆木框、网壁、顶圈、屋杆、毡覆面。"
+    }
+  ],
+  "study": {
+    "intent": "从套脑向外排椽子，交叉网壁围合；炉管穿顶，箱柜顺圆周放。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。抬头是天窗的圆环，低头是毡毯中央的炉火。",
+    "avoid": "入口留空，椽子有落点，不能把锅炉放在草毡上。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 13,
+    "pitch": 23,
+    "span": 3.476,
+    "target": [
+      0,
+      1.19,
+      0
+    ],
+    "zoom": 1.294
+  },
+  "light": {
+    "day": [
+      -0.99,
+      0.802,
+      0.495
+    ],
+    "dusk": [
+      -0.94,
+      0.386,
+      0.252
+    ],
+    "start": 0.093
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "a65335",
+        "d6b995",
+        "b63525"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "a65335",
+        "d6b995",
+        "b63525"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "a65335",
+        "d6b995",
+        "b63525"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "a65335",
+        "d6b995",
+        "b63525"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "ger",
+    "frame": "a65335",
+    "surface": "d6b995",
+    "accent": "b63525",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 9,
+    "bays": 7,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

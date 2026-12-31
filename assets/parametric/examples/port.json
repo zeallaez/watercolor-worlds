@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "title": "潮灯岛",
+  "region": "大西洋 · 海上灯塔堡",
+  "seed": 468759,
+  "story": "沿海岸钻过石拱，从背面绕上灯台，再从桥顶回望码头。",
+  "focus": "灯台",
+  "sources": [
+    {
+      "label": "Visit Portugal · Fortress of Sagres",
+      "url": "https://www.visitportugal.com/en/NR/exeres/7AF1F623-BB51-4D12-A880-BFECB8AC66C9",
+      "use": "海岬开敞度、石垒和灯塔的比例印象，路线为原创。"
+    }
+  ],
+  "study": {
+    "intent": "分成左右两岸、下层水门和上层桥面。让一条路在同一片投影中穿过两次。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。沿海岸钻过石拱，从背面绕上灯台，再从桥顶回望码头。",
+    "avoid": "拱下净空、拐角与登桥口都要能走，悬崖植物只从有根基的平台出发。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": -10,
+    "pitch": 19,
+    "span": 3.803,
+    "target": [
+      0,
+      1.322,
+      0
+    ],
+    "zoom": 1.151
+  },
+  "light": {
+    "day": [
+      -0.833,
+      0.94,
+      0.584
+    ],
+    "dusk": [
+      -0.916,
+      0.283,
+      0.488
+    ],
+    "start": 0.021
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "6ba7a1",
+      "70aea5",
+      "95c8c1"
+    ],
+    "hills": [],
+    "mount": [
+      3.2,
+      2.805
+    ]
+  },
+  "water": {
+    "path": [
+      [
+        -3.94,
+        -1.174,
+        1.739
+      ],
+      [
+        3.94,
+        -1.174,
+        1.731
+      ]
+    ],
+    "colors": [
+      "66cabf",
+      "286e83"
+    ],
+    "depth": 0.537,
+    "bank": 0.327,
+    "chop": 0.478,
+    "drift": 0.69,
+    "look": {
+      "type": "breaker",
+      "feature": "plain",
+      "mirror": 34,
+      "foam": 37,
+      "veil": 16
+    },
+    "inlets": [
+      [
+        [
+          -3.94,
+          1.101,
+          1.638
+        ],
+        [
+          3.94,
+          1.101,
+          1.717
+        ]
+      ]
+    ]
+  },
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [
+    {
+      "kind": "gull",
+      "at": [
+        -0.841,
+        -0.697
+      ],
+      "range": [
+        0.825,
+        0.295
+      ],
+      "height": 2.676,
+      "scale": 0.211,
+      "phase": 2.35
+    }
+  ],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "port",
+    "frame": "915434",
+    "surface": "d9b98b",
+    "accent": "bc392a",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 9,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

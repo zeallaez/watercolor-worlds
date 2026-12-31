@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "蓝雪灯芯",
+  "region": "北极 · 因纽特雪屋",
+  "seed": 340162,
+  "story": "入口压得很低，灯芯在高出地面的睡台前轻轻亮着。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "Arctic Council · Zero Arctic",
+      "url": "https://oaarchive.arctic-council.org/bitstreams/446ac25d-4947-4c6a-943a-7fc5ed88461a/download#page=42",
+      "use": "比较雪屋低入口、平台与围护。"
+    }
+  ],
+  "study": {
+    "intent": "收小上层雪砖半径，错开竖缝，留出低入口和抬高的睡台。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。入口压得很低，灯芯在高出地面的睡台前轻轻亮着。",
+    "avoid": "仅表现一种冬季雪屋的内部，不概括所有因纽特家庭。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 14,
+    "pitch": 22,
+    "span": 3.417,
+    "target": [
+      0,
+      1.064,
+      0
+    ],
+    "zoom": 1.383
+  },
+  "light": {
+    "day": [
+      0.386,
+      0.749,
+      0.817
+    ],
+    "dusk": [
+      -0.94,
+      0.386,
+      0.252
+    ],
+    "start": 0.048
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "615358",
+        "dbecfc",
+        "324675"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "615358",
+        "dbecfc",
+        "324675"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "615358",
+        "dbecfc",
+        "324675"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "615358",
+        "dbecfc",
+        "324675"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "iglu",
+    "frame": "615358",
+    "surface": "dbecfc",
+    "accent": "324675",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 10,
+    "bays": 7,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

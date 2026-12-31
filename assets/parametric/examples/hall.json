@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "长厅余烬",
+  "region": "英格兰 · 中世纪城堡",
+  "seed": 376904,
+  "story": "高窗在石板上切出一列斜光，长桌把视线引到厅末。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "English Heritage · Middleham Castle",
+      "url": "https://production.english-heritage.org.uk/visit/places/middleham-castle/history/description/",
+      "use": "大厅一端的高台、石墙和高窗关系。"
+    }
+  ],
+  "study": {
+    "intent": "先把高台、尖窗、炉台和长桌排进纵深，再沿开间落桁架。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。高窗在石板上切出一列斜光，长桌把视线引到厅末。",
+    "avoid": "石板和灰泥交替，避免家具挡住登台口。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 18,
+    "pitch": 17,
+    "span": 3.728,
+    "target": [
+      0,
+      1.793,
+      0
+    ],
+    "zoom": 1.008
+  },
+  "light": {
+    "day": [
+      -1.09,
+      0.586,
+      0.13
+    ],
+    "dusk": [
+      -1,
+      0.354,
+      -0.167
+    ],
+    "start": 0.093
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "6e4939",
+        "b2a091",
+        "902d30"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "6e4939",
+        "b2a091",
+        "902d30"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "6e4939",
+        "b2a091",
+        "902d30"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "6e4939",
+        "b2a091",
+        "902d30"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "hall",
+    "frame": "6e4939",
+    "surface": "b2a091",
+    "accent": "902d30",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 12,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

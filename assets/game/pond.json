@@ -1,0 +1,30 @@
+{
+  "version":1, "title":"青蛇衔珠", "region":"荷塘 · 小满", "seed":8051,
+  "story":"水色淡青，池畔荷花初开。青蛇沿着水面去衔一颗朱红的果子。",
+  "study":{"intent":"明亮的荷塘，留出安静水面。","decision":"四角疏密有别，花叶都在格线之外。","avoid":"花叶遮住边格，池中出现假目标。","anchors":[]},
+  "focus":"朱果","sources":[],
+  "camera":{"yaw":0,"pitch":87,"span":3.67,"zoom":1.2,"target":[0,0,0]},
+  "light":{"day":[-0.54,1.12,-0.65],"dusk":[1,0.37,0.17],"start":0},
+  "terrain":{"base":0.105,"roughness":0.105,"frequency":1.87,"surface":"earth","colors":["dbca84","90aa5d","335848"],"hills":[[-2.11,-1.6,0.831,1,0.24],[2.04,1.62,0.613,0.835,0.18]]},
+  "water":{"path":[[-0.31,0,1.83],[0.31,0,1.83]],"bank":0.21,"depth":0.48,"colors":["d5d592","77b7ab"],"chop":0.111,"drift":0.28},
+  "rocks":[
+    {"kind":"slab","at":[-1.974,0.47],"size":[0.304,0.173,0.475],"color":"739178","rotation":29},
+    {"kind":"round","at":[-1.959,0.018],"size":[0.22,0.204,0.204],"color":"8f8a74"},
+    {"kind":"slab","at":[-1.972,1.73],"size":[0.247,0.224,0.339],"color":"6b8174","rotation":61},
+    {"kind":"round","at":[1.79,-1.73],"size":[0.224,0.207,0.384],"color":"95a18a","rotation":42},
+    {"kind":"round","at":[2,-1.43],"size":[0.185,0.17,0.19],"color":"788670"},
+    {"kind":"round","at":[0.493,-1.927],"size":[0.282,0.157,0.172],"color":"85a089"},
+    {"kind":"slab","at":[1.996,0.557],"size":[0.275,0.283,0.285],"color":"7c8788","rotation":33},
+    {"kind":"round","at":[0.21,1.995],"size":[0.374,0.166,0.191],"color":"859988","rotation":-27}
+  ],
+  "trees":[],"props":[],"stones":[],"life":[],
+  "plants":{"grass":440,"bushes":0,"ferns":0,"flowers":8,"gravel":23,
+    "greens":["466445","6c8a38","84a357","d5c156"],"blooms":["ffca6b","f0dac3"]},
+  "brushes":[
+    {"id":1,"colors":["243e3f","789359","ccbd88"],"water":12,"strength":0.74},
+    {"id":2,"colors":["434744","778775","bab499"],"water":14,"strength":0.66},
+    {"id":15,"colors":["134a3c","467c5a","acae38"],"water":3,"strength":0.75},
+    {"id":36,"colors":["2c8472","95b9a7","bed7bb"],"water":-3,"size":158,"strength":0.61}
+  ],
+  "garden":{"clearWater":0.41,"bank":0,"moss":0.38,"light":0.3,"haze":0.04}
+}

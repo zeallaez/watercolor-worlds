@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "title": "湖堡长廊",
+  "region": "瑞士 · 莱芒湖",
+  "seed": 518672,
+  "story": "贴着水面的木廊通向岛上，远山的蓝灰在石墙里留下淡影。",
+  "focus": "廊桥",
+  "sources": [
+    {
+      "label": "1001beach.com · Chillon Castle on Lake Geneva",
+      "url": "https://commons.wikimedia.org/wiki/File:Chillon_Castle_on_Lake_Geneva.jpg",
+      "use": "构图资料来源与许可。此处只含重画的建筑参数。"
+    },
+    {
+      "label": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "原照署名和许可条款。"
+    },
+    {
+      "label": "Château de Chillon · History and collections",
+      "url": "https://www.chillon.ch/en/history-and-collections/",
+      "use": "依地势展开的岛上城堡轮廓。"
+    }
+  ],
+  "study": {
+    "input": "photo",
+    "anchors": [],
+    "intent": "辨认方塔、圆塔和临水连廊，用高低错落压住湖面大片空白。",
+    "decision": "先量屋脊与檐口，按镜头水平角换算楼体宽高。纵深、背立面、入口和树岸由作者补足。树形借用欧洲白桦、欧洲赤松和山毛榉三类谱例。",
+    "avoid": "不把照片当立面纹理，也不声称从单图还原出了准确的背面或树种。"
+  },
+  "camera": {
+    "yaw": -23,
+    "pitch": 15,
+    "span": 3.72,
+    "zoom": 1.204,
+    "target": [
+      0,
+      0.878,
+      0.021
+    ]
+  },
+  "light": {
+    "day": [
+      -0.963,
+      0.849,
+      0.317
+    ],
+    "dusk": [
+      -0.797,
+      0.462,
+      -0.154
+    ],
+    "start": 0.041
+  },
+  "terrain": {
+    "base": 0.304,
+    "roughness": 0.031,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "81a295",
+      "7d9861",
+      "b6bd7d"
+    ],
+    "hills": [],
+    "mount": [
+      3.2,
+      2.88
+    ]
+  },
+  "water": {
+    "path": [
+      [
+        -3.94,
+        -1.174,
+        1.739
+      ],
+      [
+        3.94,
+        -1.174,
+        1.731
+      ]
+    ],
+    "colors": [
+      "84aca6",
+      "34485b"
+    ],
+    "depth": 0.387,
+    "bank": 0.146,
+    "chop": 0.173,
+    "drift": 0.225,
+    "look": {
+      "type": "mirror",
+      "feature": "plain",
+      "mirror": 81,
+      "foam": 8,
+      "veil": 14
+    },
+    "inlets": [
+      [
+        [
+          -3.94,
+          1.101,
+          1.638
+        ],
+        [
+          3.94,
+          1.101,
+          1.717
+        ]
+      ]
+    ],
+    "bars": [
+      {
+        "at": [
+          1.849,
+          -0.048
+        ],
+        "radii": [
+          1.04,
+          1.113
+        ],
+        "angle": -12
+      },
+      {
+        "at": [
+          1.958,
+          0.843
+        ],
+        "radii": [
+          0.649,
+          0.761
+        ],
+        "angle": 27
+      }
+    ]
+  },
+  "rocks": [],
+  "trees": [
+    {
+      "kind": "birch",
+      "color": "bc9937",
+      "at": [
+        1.397,
+        -0.087
+      ],
+      "lean": 0.071,
+      "height": 1.492,
+      "seed": 293844,
+      "figure": {
+        "type": "birch",
+        "width": 47,
+        "clear": 32,
+        "droop": 49,
+        "density": 53
+      }
+    },
+    {
+      "kind": "pine",
+      "color": "427357",
+      "at": [
+        2.029,
+        -0.579
+      ],
+      "lean": 0.071,
+      "height": 1.832,
+      "seed": 293981,
+      "figure": {
+        "type": "pine",
+        "width": 56,
+        "clear": 49,
+        "droop": 13,
+        "density": 52
+      }
+    },
+    {
+      "kind": "camphor",
+      "color": "527242",
+      "at": [
+        2.387,
+        -0.259
+      ],
+      "lean": 0.071,
+      "height": 1.698,
+      "seed": 294118,
+      "figure": {
+        "type": "globe",
+        "width": 79,
+        "clear": 21,
+        "droop": 14,
+        "density": 87
+      }
+    }
+  ],
+  "props": [],
+  "plants": {
+    "grass": 24,
+    "bushes": 0,
+    "ferns": 3,
+    "flowers": 2,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [
+    {
+      "kind": "gull",
+      "at": [
+        -1.032,
+        1.33
+      ],
+      "range": [
+        0.803,
+        0.336
+      ],
+      "height": 0.526,
+      "scale": 0.171,
+      "phase": 1.641
+    }
+  ],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "915434",
+        "d9b98b",
+        "bc392a"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "keep",
+    "frame": "73422d",
+    "surface": "bdb29f",
+    "accent": "9f6546",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 11,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true,
+    "volumes": [
+      {
+        "type": "flank",
+        "at": [
+          -1.81824,
+          -0.413
+        ],
+        "size": [
+          0.84552,
+          0.89972,
+          0.869
+        ],
+        "roof": 0.35772,
+        "angle": -7
+      },
+      {
+        "type": "hall",
+        "at": [
+          -1.35837,
+          -0.783
+        ],
+        "size": [
+          0.87804,
+          0.9214,
+          0.623
+        ],
+        "roof": 0.24932,
+        "angle": 0
+      },
+      {
+        "type": "square",
+        "at": [
+          -1.16847,
+          0.297
+        ],
+        "size": [
+          0.71544,
+          1.084,
+          0.752
+        ],
+        "roof": 0.47696,
+        "angle": 0
+      },
+      {
+        "type": "keep",
+        "at": [
+          -0.29526,
+          -0.774
+        ],
+        "size": [
+          0.44444,
+          1.5176,
+          0.526
+        ],
+        "roof": 0.22764,
+        "angle": 0
+      },
+      {
+        "type": "round",
+        "at": [
+          -0.45797,
+          0.198
+        ],
+        "size": [
+          0.46612,
+          1.06232,
+          0.453
+        ],
+        "roof": 0.3252,
+        "angle": 0
+      },
+      {
+        "type": "round",
+        "at": [
+          0.3667,
+          -0.166
+        ],
+        "size": [
+          0.47696,
+          0.95392,
+          0.462
+        ],
+        "roof": 0.26016,
+        "angle": 0
+      },
+      {
+        "type": "round",
+        "at": [
+          0.77628,
+          -0.623
+        ],
+        "size": [
+          0.34688,
+          0.87804,
+          0.365
+        ],
+        "roof": 0.2168,
+        "angle": 0
+      }
+    ]
+  }
+}

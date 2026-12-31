@@ -347,15 +347,33 @@ def exemplar(n):
     return {"album":n,"title":title,"region":province+" · "+site,"story":description,
             "focus":subject,"seed":n,"artwork":{"stage":"land","garden":{},"shadow":{},"game":None}}
 
+def is_parametric(plan):
+    # "study" belongs to the alternate scene schema. Keep v1 plans and
+    # their material extensions on the exact compiler path they were made for.
+    return isinstance(plan,dict) and "study" in plan and "art" not in plan
+
 def page(plan, plate=None, logic=None, surface=None, fauna=None, sample=None):
-    scene=compile_plan(plan) if sample is None else exemplar(sample)
+    procedural=sample is None and is_parametric(plan)
+    if procedural:
+        import parametric
+        scene=copy.deepcopy(parametric.validate(plan))
+        scene["study"].pop("image",None)
+        scene["study"].pop("quadrant",None)
+        scene["artwork"]={"stage":"land","parametric":True,"garden":{},"game":None}
+    else:
+        scene=compile_plan(plan) if sample is None else exemplar(sample)
     art={"scene":scene,"plate":None}
     if plate:
         p=Path(plate).expanduser()
         art["plate"]=image_uri(p.parent,{"study":{"image":p.name}})
     template=text_file(ART/"page.html")
-    programs=[ASSETS/"engine"/(name+".js") for name in ENGINE]
-    programs.extend([VIEW/"compose.js",VIEW/"section.js",ART/"garden.js",ART/"ink.js",ART/"light.js",ART/"cave.js",ART/"forms.js",ART/"game.js",ART/"player.js"])
+    if procedural:
+        programs=parametric.programs()+[ART/"ink.js",ART/"game.js",ART/"player.js"]
+        emit=script
+    else:
+        programs=[ASSETS/"engine"/(name+".js") for name in ENGINE]
+        programs.extend([VIEW/"compose.js",VIEW/"section.js",ART/"garden.js",ART/"ink.js",ART/"light.js",ART/"cave.js",ART/"forms.js",ART/"game.js",ART/"player.js"])
+        emit=renderer
     game_code=""
     if logic is not None:
         path=Path(logic).expanduser()
@@ -365,7 +383,7 @@ def page(plan, plate=None, logic=None, surface=None, fauna=None, sample=None):
     overrides={name+"-study.js":atlas_script(src,name) for name,src in
                (("surface",surface),("fauna",fauna)) if src is not None}
     values={"GAME":game_code,"TITLE":html.escape(scene["title"]),"SCENE":js_data(art),
-            "STYLE":text_file(ART/"page.css"),"ENGINE":"\n".join(overrides.get(p.name) or renderer(p) for p in programs)}
+            "STYLE":text_file(ART/"page.css"),"ENGINE":"\n".join(overrides.get(p.name) or emit(p) for p in programs)}
     for k in values:
         check(template.count("@@"+k+"@@")==(2 if k=="TITLE" else 1),"page template missing "+k)
     return re.sub("@@([A-Z]+)@@",lambda m:values[m[1]],template)
@@ -409,9 +427,23 @@ def main():
             out=page(p)
             check(MARK in out and "<script src=" not in out,"Offline check failed")
             print("OK",example.name)
+        import parametric, nature
+        for example in sorted(parametric.EXAMPLES.glob("*.json")):
+            parametric.validate(read_json(example))
+        for key in nature.INDEX:
+            nature.specimen(key)
+        preview=page(nature.specimen("T67"))
+        check("const InkProof=" in preview and "<script src=" not in preview,"Parametric player")
+        print(len(nature.INDEX),"field studies ·",len(set((r["group"],r["type"]) for r in nature.INDEX.values())),"parametric families")
         print("20 brush families · 80 brushes. Rendering is checked separately in a browser.")
         return
     plan=None if args.command=="sample" else read_json(args.plan)
+    if is_parametric(plan):
+        if args.command=="check":
+            import parametric
+            print("OK",parametric.validate(plan)["title"])
+            return
+        check(args.command=="build","参数配方适用 check 和 build。构图提词和二维试稿请使用带 art 的策划配方。")
     if args.command=="prompt":
         print(prompt(plan))
         return

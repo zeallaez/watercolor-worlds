@@ -148,6 +148,42 @@ class ArtTests(unittest.TestCase):
             invoke("paint.py","sample",1,page,ok=False)
             self.assertEqual(page.read_text(encoding="utf-8"),"preserve me")
 
+    def test_parametric(self):
+        import nature, parametric
+        self.assertEqual(len(nature.INDEX),480)
+        self.assertEqual(len({(p["group"],p["type"]) for p in nature.INDEX.values()}),93)
+        for key in nature.INDEX:
+            q=nature.specimen(key)
+            self.assertIs(parametric.validate(q),q)
+        for src in sorted(parametric.EXAMPLES.glob("*.json")):
+            scene=parametric.validate(world.read_json(src))
+            self.assertNotIn("image",scene["study"])
+            self.assertTrue(paint.is_parametric(scene))
+        q=nature.specimen("T67",1087)
+        self.assertEqual(q,nature.specimen("T67",1087))
+        m=paint.page(q)
+        self.assertIn("const InkProof=",m)
+        self.assertNotIn("<script src=",m)
+        self.assertEqual(m.count("const PaperLandscape="),1)
+        self.assertNotIn("artwork",q)
+        q["chroma"]["strength"]=7
+        with self.assertRaises(ValueError):paint.page(q)
+
+    def test_field_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            invoke("nature.py","recipe","L09",out/"fjord","--seed","124")
+            p=out/"fjord"/"scene.json"
+            invoke("paint.py","check",p)
+            invoke("paint.py","build",p,out/"scene.html")
+            invoke("nature.py","build","L09",out/"solo.html","--seed","124")
+            self.assertEqual((out/"scene.html").read_bytes(),(out/"solo.html").read_bytes())
+            invoke("nature.py","recipe","L09",out/"fjord",ok=False)
+            invoke("nature.py","build","T67",out/"kept.json",ok=False)
+            invoke("game.py","sdk",out/"engine.js")
+            invoke("game.py","sdk",out/"engine.js",ok=False)
+            self.assertIn("WatercolorWorlds",(out/"engine.js").read_text(encoding="utf8")[:1000])
+
     def test_install_boundary(self):
         with tempfile.TemporaryDirectory() as tmp:
             project=Path(tmp)/"项目 A"

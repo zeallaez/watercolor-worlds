@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "窗下酥茶",
+  "region": "藏地 · 家庭起居室",
+  "seed": 395275,
+  "story": "铜壶在矮桌上，卡垫拐了个弯，把窗下的日光留给家人。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "拉萨 · 藏民居室的陈设与装饰",
+      "url": "https://lasa.xzdw.gov.cn/zt2_1927/04/201204/t20120406_97287.html",
+      "use": "临窗坐卧、藏桌、柜与装饰纹样。"
+    }
+  ],
+  "study": {
+    "intent": "围绕靠窗坐垫和低茶桌排布。柱头与柜门局部加彩，留出粉墙。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。铜壶在矮桌上，卡垫拐了个弯，把窗下的日光留给家人。",
+    "avoid": "以起居日常为主，避免把居室堆成佛堂。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 32,
+    "pitch": 23,
+    "span": 3.622,
+    "target": [
+      0,
+      1.256,
+      0
+    ],
+    "zoom": 1.268
+  },
+  "light": {
+    "day": [
+      -0.99,
+      0.802,
+      0.495
+    ],
+    "dusk": [
+      -0.94,
+      0.386,
+      0.252
+    ],
+    "start": 0.093
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "973d2c",
+        "e5cbac",
+        "b1482c"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "973d2c",
+        "e5cbac",
+        "b1482c"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "973d2c",
+        "e5cbac",
+        "b1482c"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "973d2c",
+        "e5cbac",
+        "b1482c"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "tibet",
+    "frame": "973d2c",
+    "surface": "e5cbac",
+    "accent": "b1482c",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 10,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

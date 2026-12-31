@@ -199,10 +199,12 @@ try{
   writeFileSync(join(out,"page.jpg"),Buffer.from(data,"base64"));
   for(const view of views)await capture(view,view);
   if(values.lighting){
+    const before=report.info.chroma;
     for(const view of ["home","detail","home-dusk"]){
       await capture(view+"-base",view,{shade:0});
       await capture(view+"-pigment",view,{shade:1});
     }
+    if(before)await evaluate(`watercolor.chroma(${JSON.stringify(before)})`);
   }
   await controls();
   if(values.game)await gameTest();

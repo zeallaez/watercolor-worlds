@@ -1,0 +1,9 @@
+[
+  {"key":"land","title":"山体与地貌","prefix":"L","types":{"chamber":"洞腔沉积","karst":"峰林与洼地","redbed":"层岩崖塔","strata":"岩层与构造","dune":"风积沙丘","desert":"风蚀与盆地","valley":"槽谷剖面","alpine":"冰蚀与冰积","jointed":"节理与岩墙","shore":"海岸线","volcanic":"火山体","erosion":"沟蚀与坡积","river":"冲积水路"}},
+  {"key":"stone","title":"石块与风化","prefix":"R","types":{"granite":"块体切面","basalt":"冷却柱节","core":"圆钝石核","slab":"板状岩块","sandstone":"厚层砂岩","shale":"薄层劈裂","schist":"斜片与条带","taihu":"溶孔石骨","reef":"海蚀礁块","round":"水磨卵石","arch":"贯通石拱"}},
+  {"key":"tree","title":"乔木与竹","prefix":"T","types":{"fan":"扇叶阔冠","spire":"尖塔形","tiers":"层枝塔形","tables":"平顶层台","pine":"疏枝针簇","column":"柱形","oval":"卵圆形","globe":"圆团形","flower":"花枝形","spread":"开张形","vase":"杯形","birch":"轻冠疏梢","curtain":"垂帘形","umbrella":"伞形","irregular":"曲干不规则","palm":"扇叶单干","bamboo":"竹秆散生"}},
+  {"key":"shrub","title":"灌木","prefix":"S","types":{"cascade":"披垂型","fountain":"拱枝喷泉型","mound":"团丘型","panicle":"锥花序型","twig":"露枝型","bowl":"大花开张型","berry":"挂果型","upright":"丛干直立型","cluster":"团花型","whorl":"顶生叶簇型","carpet":"匍匐平展型"}},
+  {"key":"grass","title":"草丛与草本","prefix":"G","types":{"plume":"羽穗","bristle":"刷穗","mist":"雾穗","tuft":"基生丛","pendant":"悬穗","silk":"细丝","runner":"走茎片生","ribbon":"弧弯带叶","reed":"分节高秆","sod":"成坪","grain":"粒穗","rush":"灯心状","cattail":"棒状穗","umbel":"伞状顶","sedge":"莎草丛","fanblade":"剑叶扇"}},
+  {"key":"water","title":"水体","prefix":"W","types":{"mirror":"平镜","breeze":"微风短纹","swell":"长涌白冠","rain":"落雨环纹","rapid":"急滩白水","pool":"深潭明水","current":"顺流河纹","stained":"悬浮色层","marsh":"滩涂浅沼","thermal":"泉眼矿边","tide":"潮汐往复","breaker":"近岸碎浪","ice":"海冰开水"}},
+  {"key":"cloud","title":"云层","prefix":"C","types":{"wisps":"纤维卷丝","veil":"透明薄幕","turret":"共底塔状","broken":"散碎絮团","cells":"蜂窝云块","lens":"透镜层叠","ripples":"平行波列","roll":"滚卷长轴","deck":"连续层盖","rain":"垂落雨脚","cumulus":"平底积团","anvil":"砧顶发展"}}
+]

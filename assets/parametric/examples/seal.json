@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "天井一树",
+  "region": "昆明 · 一颗印民居",
+  "seed": 432017,
+  "story": "站在倒座下，隔着一树花看对面的堂屋。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "云南网 · 档案中的老昆明一颗印民居",
+      "url": "https://llw.yunnan.cn/system/2025/01/15/033366990.shtml",
+      "use": "三间四耳倒八尺，围合天井及上下层关系。"
+    }
+  ],
+  "study": {
+    "intent": "正房三间、两侧各两耳，倒座收口。让光从天井落到二楼过道。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。站在倒座下，隔着一树花看对面的堂屋。",
+    "avoid": "保持方正外轮廓，廊下和楼梯口要留空。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 6,
+    "pitch": 31,
+    "span": 3.725,
+    "target": [
+      0,
+      1.38,
+      0
+    ],
+    "zoom": 1.156
+  },
+  "light": {
+    "day": [
+      -0.52,
+      0.967,
+      0.465
+    ],
+    "dusk": [
+      -0.766,
+      0.422,
+      0.817
+    ],
+    "start": 0.154
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "884932",
+        "d8b499",
+        "a04b3e"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "884932",
+        "d8b499",
+        "a04b3e"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "884932",
+        "d8b499",
+        "a04b3e"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "884932",
+        "d8b499",
+        "a04b3e"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "seal",
+    "frame": "884932",
+    "surface": "d8b499",
+    "accent": "a04b3e",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 11,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

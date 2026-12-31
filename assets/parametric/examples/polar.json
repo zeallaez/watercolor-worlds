@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "极夜航图",
+  "region": "南极 · 探险科考屋",
+  "seed": 358533,
+  "story": "海图摊在桌上，几排药瓶隔开铺位和工作区。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "Antarctic Heritage Trust · Cape Evans",
+      "url": "https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans/history-of-scotts-expedition/",
+      "use": "床铺、标本瓶隔断、工作桌的关系。"
+    }
+  ],
+  "study": {
+    "intent": "按一侧实验、一侧休息安排木架。过道经仪表柜绕到航图桌前。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。海图摊在桌上，几排药瓶隔开铺位和工作区。",
+    "avoid": "南极是一座历史考察站，不能套用北极雪屋的做法。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": -29,
+    "pitch": 23,
+    "span": 3.64,
+    "target": [
+      0,
+      1.413,
+      0
+    ],
+    "zoom": 1.135
+  },
+  "light": {
+    "day": [
+      -0.99,
+      0.802,
+      0.495
+    ],
+    "dusk": [
+      -0.94,
+      0.386,
+      0.252
+    ],
+    "start": 0.093
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "986039",
+        "c99d69",
+        "7c4641"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "986039",
+        "c99d69",
+        "7c4641"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "986039",
+        "c99d69",
+        "7c4641"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "986039",
+        "c99d69",
+        "7c4641"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "polar",
+    "frame": "986039",
+    "surface": "c99d69",
+    "accent": "7c4641",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 10,
+    "bays": 6,
+    "light": 1.04,
+    "cutaway": true
+  }
+}

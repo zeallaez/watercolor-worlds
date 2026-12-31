@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "title": "梁间金尘",
+  "region": "晋北 · 木构佛殿",
+  "seed": 450388,
+  "story": "从侧窗进来的光，落在莲座前和朱柱的石础上。",
+  "focus": "细看",
+  "sources": [
+    {
+      "label": "ICOMOS China · 佛光寺东大殿横剖面",
+      "url": "https://icomoschina.org.cn/Upload/File/202108/20210804181048_6645.pdf#page=139",
+      "use": "柱网、斗栱出挑与檐下光影。"
+    }
+  ],
+  "study": {
+    "intent": "先定柱网和梁枋，再以出跳斗栱连接檐椽。佛座是位置参照，柱子不能挡住中轴。",
+    "decision": "手工读一次空间关系，按可行走的尺寸重新构造。从侧窗进来的光，落在莲座前和朱柱的石础上。",
+    "avoid": "用构造意向组织空间，比例不作历史复原。",
+    "anchors": [],
+    "input": "painting"
+  },
+  "camera": {
+    "yaw": 9,
+    "pitch": 14,
+    "span": 3.744,
+    "target": [
+      0,
+      1.616,
+      0
+    ],
+    "zoom": 1.234
+  },
+  "light": {
+    "day": [
+      -1.032,
+      0.458,
+      0.794
+    ],
+    "dusk": [
+      -1.013,
+      0.463,
+      0.526
+    ],
+    "start": 0.189
+  },
+  "terrain": {
+    "base": 0.103,
+    "roughness": 0.009,
+    "frequency": 1.5,
+    "surface": "earth",
+    "colors": [
+      "796752",
+      "a39876",
+      "bfb784"
+    ],
+    "hills": []
+  },
+  "water": null,
+  "rocks": [],
+  "trees": [],
+  "props": [],
+  "plants": {
+    "grass": 0,
+    "bushes": 0,
+    "ferns": 0,
+    "flowers": 0,
+    "gravel": 0,
+    "greens": [
+      "74824d"
+    ],
+    "blooms": [
+      "e9c374"
+    ]
+  },
+  "stones": [],
+  "life": [],
+  "brushes": [
+    {
+      "id": 25,
+      "strength": 0.583,
+      "name": "暗角积色",
+      "colors": [
+        "90392b",
+        "b9a48b",
+        "9a402e"
+      ],
+      "water": 26,
+      "size": 96
+    },
+    {
+      "id": 18,
+      "strength": 0.716,
+      "name": "砌体干边",
+      "colors": [
+        "90392b",
+        "b9a48b",
+        "9a402e"
+      ],
+      "water": 10,
+      "size": 96
+    },
+    {
+      "id": 11,
+      "strength": 0.707,
+      "name": "屋架细纹",
+      "colors": [
+        "90392b",
+        "b9a48b",
+        "9a402e"
+      ],
+      "water": 13,
+      "size": 96
+    },
+    {
+      "id": 4,
+      "strength": 0.735,
+      "name": "金边罩染",
+      "colors": [
+        "90392b",
+        "b9a48b",
+        "9a402e"
+      ],
+      "water": 29,
+      "size": 96
+    }
+  ],
+  "chroma": {
+    "enabled": true,
+    "strength": 1.115,
+    "span": 37,
+    "shadow": true,
+    "transition": true,
+    "foliage": true
+  },
+  "architecture": {
+    "kind": "temple",
+    "frame": "90392b",
+    "surface": "b9a48b",
+    "accent": "9a402e",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "courses": 10,
+    "bays": 5,
+    "light": 1.04,
+    "cutaway": true
+  }
+}
